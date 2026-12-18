@@ -776,12 +776,10 @@ function setConn(){
 }
 function awaitFirebase(){
  if(bootError)return Promise.reject(Error(bootError));
- if(authError)return Promise.reject(Error(authError));
  if(sdk&&connected)return Promise.resolve();
  return new Promise((resolve,reject)=>{
   const began=Date.now();const interval=setInterval(()=>{
-   if(authError){clearInterval(interval);reject(Error(authError))}
-   else if(sdk&&connected){clearInterval(interval);resolve()}
+   if(sdk&&connected){clearInterval(interval);resolve()}
    else if(bootError||Date.now()-began>30000){clearInterval(interval);reject(Error(bootError||'Firebaseに接続できません。通信状態を確認してください。'))}
   },150);
  });
@@ -894,17 +892,10 @@ async function decryptLarge(obj){if(demo)return obj.trial;const key=await crypto
 async function boot(){try{
  await setupIdentity();
  const version='10.14.1',base='https://www.gstatic.com/firebasejs/'+version+'/';
- const imports=Promise.all([import(base+'firebase-app.js'),import(base+'firebase-database.js'),import(base+'firebase-auth.js')]);
- const [a,d,auth]=await Promise.race([imports,new Promise((_,reject)=>setTimeout(()=>reject(Error('Firebase SDKを読み込めません。インターネット接続を確認してください。')),18000))]);
+ const imports=Promise.all([import(base+'firebase-app.js'),import(base+'firebase-database.js')]);
+ const [a,d]=await Promise.race([imports,new Promise((_,reject)=>setTimeout(()=>reject(Error('Firebase SDKを読み込めません。インターネット接続を確認してください。')),18000))]);
  const firebaseApp=a.initializeApp(firebaseConfig);db=d.getDatabase(firebaseApp);sdk=d;
- // Existing databases may use anonymous auth or their own rules. No rules are changed.
- try{
-  const au=auth.getAuth(firebaseApp);
-  await Promise.race([auth.signInAnonymously(au),new Promise((_,reject)=>setTimeout(()=>reject(Error('匿名認証がタイムアウトしました。')),12000))]);
-  authError='';
- }catch(e){
-  authError='Firebaseの匿名認証に失敗しました。Firebase Console → Authentication → ログイン方法で「匿名」を有効にしてください。詳細: '+(e?.code||e?.message||'不明');
- }
+ // This version supports database rules with .write: true without Firebase Authentication.
  d.onValue(d.ref(db,'.info/serverTimeOffset'),s=>{offset=Number(s.val())||0});
  d.onValue(d.ref(db,'.info/connected'),s=>{connected=s.val()===true;setConn();if(connected&&roomRef&&!demo)registerPresence().catch(error)});
  setConn();
@@ -960,7 +951,7 @@ async function join(name,label,mode="join"){
   roomRef=target;room=res.snapshot.val();activeSession++;resetTransient();render();
   roomUnsub=sdk.onValue(target,s=>{if(roomRef!==target)return;const r=s.val();if(!r?.players?.[userId]){disconnectLocal('ルームから退出しました。');return}room=r;syncMarker();render()},e=>error(e));
   await registerPresence();
- }catch(e){if(roomRef===target){disconnectLocal('');}roomRef=null;room=null;if(e?.code==='PERMISSION_DENIED'||e?.code==='permission-denied')error(Error('Firebaseの書き込みが拒否されました。Realtime Databaseの wordwolfOnlineV1 のルールと匿名認証を確認してください。'));else error(e)}finally{joining=false;if(!roomRef)renderLogin();else render()}
+ }catch(e){if(roomRef===target){disconnectLocal('');}roomRef=null;room=null;if(e?.code==='PERMISSION_DENIED'||e?.code==='permission-denied')error(Error('Firebaseの書き込みが拒否されました。Realtime Databaseの wordwolfOnlineV1 のルールが .write: true で公開済みか確認してください。'));else error(e)}finally{joining=false;if(!roomRef)renderLogin();else render()}
 }
 async function registerPresence(){
  if(demo||!roomRef||!connected)return;
