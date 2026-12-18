@@ -946,7 +946,7 @@ async function join(name,label,mode="join"){
  userId=id;roomKey=k;const target=sdk.ref(db,'wordwolfOnlineV1/'+k);
  try{
   const existing=await sdk.get(target);
-  if(mode==='join'&&!existing.exists())throw Error('その部屋はありません。');
+  if(mode==='join'&&!existing.exists())throw Error('このFirebaseデータベースに部屋番号 '+label+' がありません。作成した人と参加する人が同じ最新版HTMLを使い、同じFirebaseプロジェクトに接続しているか確認してください。');
   let rejectReason='';
   const res=await sdk.runTransaction(target,r=>{
    if(!r){if(mode!=='create'){rejectReason='部屋が見つかりません。部屋番号を確認してください。';return;}r=createRoom(label)}else if(mode==='create'){rejectReason='同じ部屋番号が既に使われています。';return;}
@@ -963,6 +963,10 @@ async function join(name,label,mode="join"){
    return r;
   },{applyLocally:false});
   if(!res.committed){const latest=await sdk.get(target);const state=latest.val();throw Error(rejectReason||(state?('参加処理が完了しませんでした（部屋の状態: '+(state.stage||'不明')+'）。もう一度お試しください。'):'部屋が見つかりません。部屋番号を確認してください。'));}
+  if(mode==='create'){
+   const verified=await sdk.get(target);
+   if(!verified.exists()||!verified.val()?.players?.[id])throw Error('部屋の保存を確認できませんでした。Firebaseの接続とルールを確認してください。');
+  }
   roomRef=target;room=res.snapshot.val();activeSession++;resetTransient();render();
   let lastRoomJSON=JSON.stringify(room);
   roomUnsub=sdk.onValue(target,s=>{if(roomRef!==target)return;const r=s.val();if(!r?.players?.[userId]){disconnectLocal('ルームから退出しました。');return}const roomJSON=JSON.stringify(r);if(roomJSON===lastRoomJSON)return;lastRoomJSON=roomJSON;room=r;syncMarker();render()},e=>error(e));
