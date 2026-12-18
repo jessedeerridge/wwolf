@@ -160,6 +160,8 @@ body.home-screen main{max-width:520px;padding-top:24px}
 .offline-confirm-actions{display:flex;gap:10px;margin-top:24px}.offline-confirm-actions button{flex:1}.offline-layout{max-width:440px;margin:18px auto}.offline-layout .offline-card{margin:0 auto 14px}.offline-layout .offline-settings{padding-top:24px}.offline-layout .offline-settings .offline-time-controls{margin:0 0 20px}.offline-secret{margin:20px auto 18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}.offline-secret .word{margin:0}.offline-secret .word-cn{font-size:20px;margin-top:14px;color:#f3e1b9}.offline-name-list{display:grid;gap:9px;margin:12px 0}.offline-name-list input:disabled{background:#f1edf3;color:#665d71;opacity:1;cursor:not-allowed}.offline-name-list input{width:100%;height:46px;border:1px solid #d8d1db;border-radius:12px;background:#fff;padding:0 13px;font-size:16px;color:#39334c}.offline-name-actions{display:flex;justify-content:center;gap:10px}.offline-add{display:block;width:40px;height:40px;min-height:40px;margin:0;border:1px solid #d8d1db;border-radius:10px;background:#f8f0fb;color:#665077;font-size:23px;font-weight:700;padding:0;line-height:1}.offline-card{position:relative;padding-top:54px}.offline-card .offline-back{position:absolute;top:12px;left:12px;width:38px;height:38px;min-height:38px;padding:0;border:0;border-radius:10px;background:#f1eaf4;color:#6b6077;display:grid;place-items:center;font-size:25px;line-height:1}.offline-time-controls{justify-content:center;margin:8px 0 20px}.offline-time-controls .time-square{border:1px solid #d8d1db;border-radius:10px;background:#fff;color:#39334c}.offline-time-controls .time-square:disabled{opacity:.3}
 .offline-small-popup{width:min(340px,calc(100vw - 32px))}.offline-small-popup .modal-inner{padding:22px 18px}.offline-small-popup h2{font-size:19px;margin:0 0 18px}
 .offline-result .offline-result-detail{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;text-align:center}.offline-result .offline-major-label{font-weight:800;margin-top:20px;font-size:16px;color:#293143}.offline-result .revealed{margin-top:8px}.offline-result .word-cn{font-size:15px;margin-top:7px;color:#687080}
+
+.ww-room-code-corner{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 12px);right:14px;z-index:60;font-size:12px;font-weight:600;letter-spacing:.1em;line-height:1;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.88);color:#5c5661;box-shadow:0 1px 5px rgba(0,0,0,.08);pointer-events:none}
 </style>
 <style>
 main{max-width:790px}.login{max-width:420px;margin:42px auto}.field{margin-top:17px}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}.field input{height:51px;background:#fff}.brand small{color:#efbc63;font-size:10px;letter-spacing:.13em;margin-left:5px}.connection{display:flex;align-items:center;gap:6px;color:#ddd;font-size:12px}.dot{width:8px;height:8px;background:#999;border-radius:50%;display:inline-block;flex:none}.dot.live{background:#68ce9e}.dot.off{background:#e8aa56}.roomline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.roomline h1{font-size:30px;overflow-wrap:anywhere}.roomline .roommeta{font-size:13px;color:var(--muted);margin-top:5px}.memberlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.member{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfaf7}.avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.15;overflow:hidden;overflow-wrap:anywhere;padding:3px;background:#e8e9ee;border-radius:50%;color:#343e54}.membername{min-width:0;flex:1}.membername strong{display:block;overflow-wrap:anywhere;font-size:14px}.membername small{font-size:11px;color:var(--muted);display:block}.tag{font-size:11px;font-weight:650;color:#747a82;background:#eeede8;padding:5px 7px;border-radius:7px;white-space:nowrap}.tag.ok{color:#22664e;background:#e1f2e9}.tag.host{color:#825817;background:#f9e9cb}.tag.off{color:#a56a2a;background:#f7ecdb}.kick{font-size:13px;border:0;background:none;color:#a96b6b;padding:3px}.settings.online{grid-template-columns:1fr 1fr}.banner{padding:10px 13px;background:#fff3dc;border:1px solid #e8cf9d;border-radius:10px;color:#815a24;font-size:13px;margin-bottom:12px}.error{color:#b4414a;white-space:pre-line;text-align:center;font-size:13px;margin-top:12px}.roomtools{display:flex;gap:8px;flex-wrap:wrap}.roomtools button{font-size:12px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:white}.members-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.members-head h2{margin:0}.roomlabel{font-size:12px;color:var(--muted)}.busy{opacity:.6;pointer-events:none}.secret .word{overflow-wrap:anywhere}.statusline{font-size:14px;margin:12px 0;color:var(--muted)}.waiting{padding:16px;border-radius:12px;background:#f6f5f1;text-align:center;font-size:14px;color:#5d606b}.phase{font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.votedmark{margin:12px 0;color:var(--green);font-weight:700}.center .cn{margin-top:8px}.stepper button{font-size:22px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.section-title h2{margin:0}.offline{display:none}.roomline .tag{display:inline-block}.word-label{color:#c4c8d0;font-size:14px}.note a{color:inherit}.warningtext{font-size:12px;color:#8f6030;line-height:1.6}.roomtools button:disabled{opacity:.45}.error:empty{display:none}
@@ -573,156 +575,156 @@ const translations=new Map();raw.trim().split('\n').forEach((line,i)=>line.split
 const translated=w=>translations.get(w)||'';
 // 各ペアに共通の質問を用意。どちらのお題でも自然に答えられ、質問だけでは役割がわからない。
 // N4程度の短い質問。片方の答えを連想させる具体的なヒントは避ける。
-const pairQuestions=`いつ 飲みますか？|家でも 飲みますか？|よく 買いますか？
-朝 食べますか？|自分で 作りますか？|どこで 食べますか？
-朝 食べますか？|どこで 買いますか？|一人で 食べますか？
-よく 食べますか？|どこで 買いますか？|どんな 味ですか？
-朝 食べますか？|どこで 買いますか？|毎日 食べますか？
-家でも 食べますか？|よく 買いますか？|何人で 食べますか？
-家で 食べますか？|よく 買いますか？|一人で 食べますか？
-何人で 食べますか？|家でも しますか？|よく 食べますか？
-朝 食べますか？|どこで 買いますか？|自分で 作りますか？
-よく 買いますか？|どんな 味ですか？|家に ありますか？
-辛いですか？|自分で 作りますか？|どこで 食べますか？
-朝 飲みますか？|よく 買いますか？|毎日 飲みますか？
-朝 食べますか？|自分で 作りますか？|温かいですか？
-よく 買いますか？|持って いますか？|どこで 買いますか？
-家で 食べますか？|自分で 作りますか？|温かいですか？
+const pairQuestions=`よく 飲みますか？|どこで 買いますか？|一人で 飲みますか？
+よく 食べますか？|自分で 作りますか？|だれかと 食べますか？
+よく 食べますか？|自分で 作りますか？|一人で 食べますか？
+自分で 買いますか？|家に ありますか？|人に あげることが ありますか？
+よく 買いますか？|自分で 買いますか？|家に ありますか？
+自分で 作りますか？|何人で 食べますか？|家でも 食べますか？
+よく 買いますか？|友達と 食べますか？|家に ありますか？
+友達と しますか？|準備は 大変ですか？|よく しますか？
+よく 食べますか？|自分で 買いますか？|一人で 食べますか？
+よく 買いますか？|家に ありますか？|自分で 買いますか？
+家で 作りますか？|よく 食べますか？|何人で 食べますか？
+よく 飲みますか？|自分で 買いますか？|家に ありますか？
+自分で 作りますか？|よく 食べますか？|家でも 食べますか？
+よく 買いますか？|持って いますか？|人に あげることが ありますか？
+自分で 作りますか？|よく 食べますか？|家でも 食べますか？
 行ったことが ありますか？|だれと 行きますか？|何時間 いますか？
-よく 行きますか？|一人で 行きますか？|何時間 いますか？
-友達と 行きますか？|何時間 いますか？|よく 行きますか？
-一人で 入りますか？|何分ぐらい いますか？|よく 使いますか？
-行ったことが ありますか？|何分ぐらい かかりますか？|緊張しますか？
-友達と 行きますか？|何時間 いますか？|落ち着きますか？
-行ったことが ありますか？|何日 いますか？|一人で 行きますか？
+よく 行きますか？|一人で 行きますか？|長く いますか？
+友達と 行きますか？|長く いますか？|よく 行きますか？
+使ったことが ありますか？|一人で 入りますか？|長く いますか？
+行ったことが ありますか？|何分ぐらい かかりますか？|予約を しますか？
+よく 行きますか？|だれと 行きますか？|落ち着きますか？
+行ったことが ありますか？|一人で 行きますか？|だれかと 行きますか？
 友達と 行きますか？|人が 多いですか？|何時間 いますか？
-よく 行きますか？|人が 多いですか？|長く 待ちますか？
-一人で 行きますか？|何時間 いますか？|静かですか？
-よく 行きますか？|何時間 いますか？|広いですか？
-行ったことが ありますか？|子どもも 行きますか？|何時間 いますか？
-友達と 行きますか？|長く いますか？|楽しいですか？
-よく 使いますか？|何時ごろ 使いますか？|便利ですか？
-一人で 行きますか？|何時間 いますか？|人が 多いですか？
-持って いますか？|毎日 使いますか？|大きいですか？
-家に ありますか？|いつ 使いますか？|持って 行きますか？
+行ったことが ありますか？|人が 多いですか？|長く 待ちますか？
+行ったことが ありますか？|何時間 いますか？|静かですか？
+行ったことが ありますか？|何時間 いますか？|広いですか？
+行ったことが ありますか？|だれと 行きますか？|長く いますか？
+友達と 行きますか？|長く いますか？|行ったことが ありますか？
+よく 使いますか？|家の 近くに ありますか？|便利ですか？
+よく 行きますか？|何時間 いますか？|人が 多いですか？
+持って いますか？|家に ありますか？|自分で 買いますか？
+持って いますか？|いつ 使いますか？|自分で 買いますか？
 毎日 使いますか？|持って いますか？|高いですか？
-毎日 見ますか？|家に ありますか？|大きいですか？
+よく 見ますか？|家に ありますか？|自分で 作りますか？
 毎日 使いますか？|外でも 使いますか？|持って いますか？
-家で 使いますか？|電気を 使いますか？|夏に よく 使いますか？
-よく 使いますか？|大きいですか？|電気を 使いますか？
-毎日 使いますか？|いつも 持って いますか？|なくしたことが ありますか？
-持って いますか？|いつ 使いますか？|なくしたことが ありますか？
-毎日 使いますか？|家に ありますか？|高いですか？
-冬に 使いますか？|何色を 持って いますか？|いくつ 持って いますか？
-毎日 使いますか？|どこで 買いますか？|旅行にも 持って 行きますか？
+家で 使いますか？|自分で 買いますか？|よく 使いますか？
+使ったことが ありますか？|大きいですか？|便利ですか？
+毎日 使いますか？|いつも 持って いますか？|なくすと 困りますか？
+持って いますか？|大切に していますか？|なくすと 困りますか？
+使ったことが ありますか？|家に ありますか？|高いですか？
+冬に 使いますか？|どこで 買いますか？|よく 買いますか？
+毎日 使いますか？|どこで 買いますか？|家に ありますか？
 毎日 使いますか？|家に ありますか？|外でも 使いますか？
-旅行に 持って 行きますか？|何個 持って いますか？|大きいですか？
-毎日 使いますか？|一人で 使いますか？|持って いますか？
-よく 見ますか？|大切に していますか？|どこに ありますか？
-毎日 使いますか？|どこで 買いますか？|旅行に 持って 行きますか？
-使ったことが ありますか？|毎日 使いますか？|電気を 使いますか？
-毎日 持って 行きますか？|どこで 買いましたか？|大きいですか？
-毎日 しますか？|どのくらい 時間が かかりますか？|一人で しますか？
+よく 使いますか？|自分で 買いますか？|人に 貸すことが ありますか？
+よく 使いますか？|一人で 使いますか？|持って いますか？
+持って いますか？|大切に していますか？|自分で 買いますか？
+毎日 使いますか？|どこで 買いますか？|家に ありますか？
+使ったことが ありますか？|自分で 買いますか？|家に ありますか？
+持って いますか？|どこで 買いますか？|自分で 買いますか？
+よく しますか？|どのくらい 時間が かかりますか？|一人で しますか？
 毎日 しますか？|朝 しますか？|何分 かかりますか？
 一人で しますか？|週末に しますか？|何時間 かかりますか？
-何回 したことが ありますか？|だれと しますか？|準備が 大変ですか？
+したことが ありますか？|準備は 大変ですか？|時間が かかりますか？
 よく しますか？|いつ しますか？|一人で しますか？
-よく しますか？|何分 ぐらい しますか？|だれと しますか？
-よく しますか？|何分 ぐらい しますか？|どこで しますか？
-よく しますか？|どこで しますか？|一人で しますか？
-毎日 しますか？|一人で しますか？|何時間 ぐらい しますか？
-毎日 しますか？|どこで しますか？|一人で しますか？
-よく しますか？|何分 ぐらい しますか？|大変ですか？
-だれの ために しますか？|時間が かかりますか？|楽しいですか？
-週に 何回 しますか？|大変ですか？|何時間 しますか？
-よく 会いますか？|話しやすいですか？|何を よく 話しますか？
-よく 会いますか？|年が 近いですか？|何を 話しますか？
-よく 会いますか？|一緒に 出かけますか？|何を 話しますか？
-参加したことが ありますか？|何人 ぐらい いますか？|準備は 大変ですか？
-準備に 時間が かかりますか？|緊張しますか？|何回 しますか？
-困ったことが ありますか？|どうしたら いいですか？|よく ありますか？
+よく しますか？|何分ぐらい しますか？|疲れますか？
+よく しますか？|何分ぐらい しますか？|気持ちが いいですか？
+よく しますか？|どこで しますか？|楽しいですか？
+よく しますか？|一人で しますか？|楽しいですか？
+よく しますか？|長く 続けることが できますか？|一人で しますか？
+よく しますか？|何分ぐらい しますか？|大変ですか？
+だれかと 一緒に しますか？|時間が かかりますか？|人の ために しますか？
+週に 何回 しますか？|大変ですか？|一人で しますか？
+よく 会いますか？|話しやすいですか？|一緒に 出かけますか？
+よく 会いますか？|一緒に 出かけますか？|話しやすいですか？
+よく 会いますか？|一緒に 出かけますか？|話しやすいですか？
+参加したことが ありますか？|楽しいと 思いますか？|準備は 大変ですか？
+準備に 時間が かかりますか？|緊張しますか？|大変だと 思いますか？
+経験したことが ありますか？|困ると 思いますか？|よく ありますか？
 緊張しますか？|準備が 必要ですか？|何分 かかりますか？
-緊張しますか？|何分 ぐらい かかりますか？|準備を しますか？
-週に 何回 しますか？|何時間 しますか？|一人で しますか？
-参加したことが ありますか？|何人 ぐらい いますか？|楽しいですか？
+緊張しますか？|何分ぐらい かかりますか？|準備を しますか？
+よく しますか？|大変ですか？|一人で しますか？
+経験したことが ありますか？|だれかと 過ごしますか？|楽しいですか？
 行ったことが ありますか？|だれと 行きますか？|人が 多いですか？
 友達と 行きますか？|何時間 いますか？|準備を しますか？
-行ったことが ありますか？|何人 ぐらい 来ますか？|何時間 かかりますか？
-乗ったことが ありますか？|怖いですか？|何分 ぐらい ですか？
+行ったことが ありますか？|人が 多いですか？|何時間 かかりますか？
+乗ったことが ありますか？|怖いと 思いますか？|一人で 乗ることが ありますか？
 したことが ありますか？|疲れますか？|一人で しますか？
-子どもの ときに しましたか？|何人で しますか？|疲れますか？
-行ったことが ありますか？|怖いですか？|一人で 行きますか？
-一人で 行きますか？|何時間 いますか？|よく 行きますか？
-うれしいですか？|何に 使いますか？|どのくらい もらいますか？
-緊張しますか？|何時間 しますか？|一人で しますか？
-だれと 行きますか？|何日 ぐらい ですか？|楽しいですか？
+子どもの ときに しましたか？|友達と しますか？|疲れますか？
+行ったことが ありますか？|怖いですか？|だれかと 行きますか？
+したことが ありますか？|一人で しますか？|よく しますか？
+経験したことが ありますか？|うれしいと 思いますか？|人に 話すことが ありますか？
+緊張しますか？|長い 時間 しますか？|友達と しますか？
+行ったことが ありますか？|友達と 行きますか？|楽しいと 思いますか？
 週に 何回 しますか？|どこで しますか？|疲れますか？
-覚えていますか？|人に 話しますか？|楽しいですか？
-毎日 世話を しますか？|何年 ぐらい 続けますか？|大変ですか？
-よく 乗りますか？|一人で 乗りますか？|長く 待ちますか？
-見たことが ありますか？|怖いですか？|音が 大きいですか？
-冷たいですか？|見たことが ありますか？|すぐ なくなりますか？
-かわいいですか？|毎日 世話を しますか？|一人で いられますか？
-経験したことが ありますか？|何分 ぐらい 続きますか？|疲れますか？
-経験したことが ありますか？|どんな 気持ちに なりますか？|どうしたら いいと 思いますか？
-よく 利用しますか？|便利ですか？|いくら かかりますか？
+人に 話すことが ありますか？|人に 話しますか？|楽しいですか？
+したことが ありますか？|どのくらい 続けますか？|大変ですか？
+よく 乗りますか？|一人で 乗りますか？|便利ですか？
+見たことが ありますか？|怖いですか？|きれいですか？
+見たことが ありますか？|冷たいですか？|きれいですか？
+かわいいですか？|近くで 見たことが ありますか？|よく 見ますか？
+経験したことが ありますか？|困ると 思いますか？|大変だと 思いますか？
+経験したことが ありますか？|大変だと 思いますか？|どうしたら いいと 思いますか？
+よく 利用しますか？|便利ですか？|一人で 利用しますか？
 家で 作りますか？|温かいですか？|よく 食べますか？
 どこで 食べますか？|一人で 食べますか？|よく 食べますか？
 家で 作りますか？|温かいですか？|何人で 食べますか？
-よく 食べますか？|どこで 食べますか？|高いですか？
+よく 食べますか？|どこで 食べますか？|自分で 買いますか？
 家で 食べますか？|何人で 食べますか？|よく 食べますか？
-どこで 買いますか？|誕生日に 食べますか？|自分で 作りますか？
-朝 飲みますか？|一日に 何回 飲みますか？|温かいですか？
-毎日 食べますか？|どこで 買いますか？|いくつ 食べますか？
-家で 作りますか？|いつ 飲みますか？|温かいですか？
+よく 食べますか？|どこで 買いますか？|自分で 作りますか？
+よく 飲みますか？|一日に 何回 飲みますか？|自分で 買いますか？
+毎日 食べますか？|どこで 買いますか？|家に ありますか？
+家で 作りますか？|よく 飲みますか？|自分で 作りますか？
 家でも 作りますか？|よく 食べますか？|何人で 食べますか？
-朝 食べますか？|どこで 買いますか？|よく 食べますか？
-どこで 買いますか？|よく 食べますか？|どんな 味ですか？
-朝 食べますか？|どこで 買いますか？|自分で 作りますか？
-朝 食べますか？|自分で 作りますか？|よく 食べますか？
-朝 食べますか？|どこで 買いますか？|毎日 食べますか？
-冷たいですか？|よく 食べますか？|どこで 買いますか？
-よく 食べますか？|何個 食べますか？|高いですか？
-夏に よく 食べますか？|よく 買いますか？|大きいですか？
-家で 作りますか？|朝 食べますか？|よく 食べますか？
-朝 食べますか？|家でも 作りますか？|どこで 買いますか？
+よく 食べますか？|どこで 買いますか？|自分で 買いますか？
+どこで 買いますか？|よく 食べますか？|家に ありますか？
+よく 食べますか？|どこで 買いますか？|自分で 作りますか？
+よく 食べますか？|自分で 作りますか？|だれかと 食べますか？
+よく 食べますか？|どこで 買いますか？|自分で 買いますか？
+よく 食べますか？|自分で 買いますか？|どこで 買いますか？
+よく 食べますか？|自分で 買いますか？|高いですか？
+夏に よく 食べますか？|よく 買いますか？|家に ありますか？
+家で 作りますか？|一人で 食べますか？|よく 食べますか？
+よく 食べますか？|家でも 作りますか？|どこで 買いますか？
 何時ごろ 行きますか？|週に 何回 行きますか？|便利ですか？
 友達と 行きますか？|何時間 いますか？|よく 行きますか？
-何歳から 行きますか？|週に 何回 行きますか？|宿題が ありますか？
+行ったことが ありますか？|週に 何回 行きますか？|一人で 行きますか？
 行ったことが ありますか？|だれと 行きますか？|何時間 いますか？
 よく 行きますか？|何時間 いますか？|一人で 行きますか？
-よく 使いますか？|長く 待ちますか？|人が 多いですか？
-行ったことが ありますか？|何分 ぐらい かかりますか？|予約を しますか？
-よく 行きますか？|何分 ぐらい 待ちますか？|一人で 行きますか？
-行ったことが ありますか？|何時間 いますか？|子どもも 行きますか？
-よく 行きますか？|何時まで 開いて いますか？|広いですか？
-行ったことが ありますか？|何時から 開いて いますか？|人が 多いですか？
+よく 使いますか？|長く 待ちますか？|便利ですか？
+行ったことが ありますか？|何分ぐらい かかりますか？|予約を しますか？
+よく 行きますか？|何分ぐらい 待ちますか？|一人で 行きますか？
+行ったことが ありますか？|何時間 いますか？|友達と 行きますか？
+よく 行きますか？|友達と 行きますか？|広いですか？
+行ったことが ありますか？|家の 近くに ありますか？|大きいですか？
 夏に 行きますか？|友達と 行きますか？|楽しいですか？
-泊まったことが ありますか？|何日 ぐらい 泊まりますか？|予約が 必要ですか？
-よく 行きますか？|家の 近くに ありますか？|何分 ぐらい いますか？
-飼ったことが ありますか？|家で 飼えますか？|何年 ぐらい 生きますか？
-見たことが ありますか？|近くで 見ましたか？|怖いですか？
-見たことが ありますか？|家で 飼えますか？|かわいいですか？
-見たことが ありますか？|どこで 見ましたか？|かわいいですか？
-見たことが ありますか？|大きいですか？|怖いですか？
-見たことが ありますか？|かわいいですか？|どこで 見ましたか？
-見たことが ありますか？|どこで 見ましたか？|かわいいですか？
-乗ったことが ありますか？|どこで 見ましたか？|大きいですか？
-見たことが ありますか？|家の 近くに いますか？|怖いですか？
-見たことが ありますか？|大きいですか？|触ったことが ありますか？
-冬に 使いますか？|何色を 持って いますか？|よく 買いますか？
-毎日 使いますか？|長いですか？|大変ですか？
-毎日 使いますか？|家の 中でも 使いますか？|何色を 持って いますか？
+泊まったことが ありますか？|何日ぐらい 泊まりますか？|予約が 必要ですか？
+よく 行きますか？|家の 近くに ありますか？|一人で 行きますか？
+飼ったことが ありますか？|家で 飼えますか？|かわいいですか？
+見たことが ありますか？|近くで 見たことが ありますか？|よく 見ますか？
+見たことが ありますか？|近くで 見たことが ありますか？|かわいいですか？
+見たことが ありますか？|かわいいですか？|近くで 見たことが ありますか？
+見たことが ありますか？|近くで 見たことが ありますか？|大きいと 思いますか？
+見たことが ありますか？|かわいいですか？|近くで 見たことが ありますか？
+見たことが ありますか？|近くで 見たことが ありますか？|かわいいですか？
+見たことが ありますか？|かわいいですか？|近くで 見たことが ありますか？
+見たことが ありますか？|近くで 見たことが ありますか？|怖いですか？
+見たことが ありますか？|かわいいですか？|近くで 見たことが ありますか？
+冬に 使いますか？|よく 使いますか？|自分で 買いますか？
+よく 使いますか？|疲れますか？|長いですか？
+持って いますか？|自分で 買いますか？|よく 使いますか？
 使ったことが ありますか？|家に ありますか？|怖いですか？
-夏に 使いますか？|家に ありますか？|電気を 使いますか？
-毎日 使いますか？|高いですか？|何年 使っていますか？
-家に ありますか？|いつ 使いますか？|大きいですか？
-家に ありますか？|毎日 使いますか？|高いですか？
-毎日 使いますか？|どこで 使いますか？|高いですか？
-持って いますか？|外で 使いますか？|高いですか？
+夏に 使いますか？|家に ありますか？|よく 使いますか？
+毎日 使いますか？|高いですか？|自分で 買いますか？
+家に ありますか？|毎日 使いますか？|自分で 買いますか？
+家に ありますか？|毎日 使いますか？|自分で 買いますか？
+持って いますか？|家に ありますか？|自分で 買いますか？
+持って いますか？|外で 使いますか？|自分で 買いますか？
 乗ったことが ありますか？|どこで 乗りますか？|よく 乗りますか？
-乗ったことが ありますか？|何時間 乗りますか？|どこへ 行きますか？
-乗ったことが ありますか？|どこで 乗りますか？|よく 乗りますか？`.split('\n').map(line=>line.split('|'));
+乗ったことが ありますか？|長く 乗ることが ありますか？|一人で 乗ることが ありますか？
+乗ったことが ありますか？|一人で 乗ることが ありますか？|よく 乗りますか？`.split('\n').map(line=>line.split('|'));
 function questionsForWord(w){
  const pairId=selectedPairId;
  const pair=Number.isInteger(pairId)?pairs[pairId-1]:null;
@@ -1014,7 +1016,7 @@ async function leaveRoom(){if(!roomRef||busy)return;if(!confirm('ルームから
  return r});disconnectLocal('')}catch(e){busy=false;error(e);if(connected)registerPresence().catch(error)}}
 function syncMarker(){const marker=room?.round?.id||'';if(marker!==lastMarker){stopWordHide();lastMarker=marker;selected=null;openWord=false;word='';wordToken='';selectedPairId=null}
  const voteMarker=marker+':'+(room?.round?.voteNo||0);if(window._stageMarker!==room?.stage){window._stageMarker=room?.stage;stopWordHide();openWord=false}if(window._voteMarker!==voteMarker){window._voteMarker=voteMarker;selected=null}}
-function roomHeader(){return demo?demoTabs():'';}
+function roomHeader(){return demo?demoTabs():(room&&room.stage!=='lobby'?`<div class="ww-room-code-corner" aria-label="部屋番号">${esc(room.label||'')}</div>`:'');}
 function common(){document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>switchDemo(b.dataset.demo));bind('copyRoom',async()=>{try{await navigator.clipboard.writeText(room.label);$('copyRoom').textContent='コピーしました'}catch{prompt('ルーム名をコピー',room.label)}});bind('takeHost',()=>{if(!confirm('ホストを引き継ぎ、待機室に戻りますか？'))return;action(()=>tx(r=>{if(!r?.players?.[userId]||r.presence?.[r.host]?.online)return;r.host=userId;r.stage='lobby';delete r.round;return r}))})}
 function members(list,{ready={},voted={},remove=false}={}){return `<div class="memberlist">${list.map(p=>`<div class="member"><div class="avatar" title="${esc(p.name)}">${esc(Array.from(p.name||'?').slice(0,3).join(''))}</div><div class="membername"><strong>${esc(p.name)}</strong></div>${ready[p.id]||voted[p.id]?'<span class="tag ok">✓</span>':!p.online?'<span class="tag off">離席</span>':''}${remove&&p.id!==userId?`<button class="kick" data-kick="${esc(p.id)}" aria-label="退出させる">×</button>`:''}</div>`).join('')}</div>`}
 
