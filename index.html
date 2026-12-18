@@ -751,7 +751,7 @@ const read=(store,key,def)=>{try{return JSON.parse(store.getItem(key))??def}catc
 const write=(store,key,val)=>{try{store.setItem(key,JSON.stringify(val))}catch{}};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const shuffled=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let chinese=read(localStorage,'wwOnlineChinese',true), cache=read(localStorage,'wwOnlineLogin',{}), identity=read(localStorage,'wwOnlineIdentity',null)||read(sessionStorage,'wwOnlineIdentity',null);
+let chinese=read(localStorage,'wwOnlineChinese',true), cache=read(localStorage,'wwOnlineLogin',{}), identity=read(sessionStorage,'wwOnlineIdentity',null);
 let sdk=null,db=null,userId=null,privateKey=null,pubKey=null,roomRef=null,roomKey=null,room=null,roomUnsub=null,presence=null,connected=false,offset=0,busy=false,busyVisual=false,err='',selected=null,openWord=false,word='',wordToken='',lastMarker='',joining=false,creatingRoom=false,pendingJoin=false;
 let wordHideTimer=null,revealPending=false,selectedPairId=null;
 function stopWordHide(){if(wordHideTimer!==null){clearTimeout(wordHideTimer);wordHideTimer=null}}
@@ -894,10 +894,10 @@ function renderLogin(){
 
 async function setupIdentity(){
  if(!crypto?.subtle)throw Error('このブラウザでは安全な通信機能が使えません。HTTPSまたはダウンロードしたHTMLをChrome等で開いてください。');
- if(identity){try{privateKey=await crypto.subtle.importKey('jwk',identity.private,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);pubKey=identity.public;write(localStorage,'wwOnlineIdentity',identity);return}catch{}}
+ if(identity){try{privateKey=await crypto.subtle.importKey('jwk',identity.private,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);pubKey=identity.public;write(sessionStorage,'wwOnlineIdentity',identity);return}catch{}}
  const keypair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
  const priv=await crypto.subtle.exportKey('jwk',keypair.privateKey);pubKey=await crypto.subtle.exportKey('jwk',keypair.publicKey);privateKey=keypair.privateKey;
- identity={id:uid(),private:priv,public:pubKey};write(localStorage,'wwOnlineIdentity',identity);
+ identity={id:uid(),private:priv,public:pubKey};write(sessionStorage,'wwOnlineIdentity',identity);
 }
 async function encrypt(jwk,value){if(demo)return {trial:value};const k=await crypto.subtle.importKey('jwk',jwk,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);return base64(await crypto.subtle.encrypt({name:'RSA-OAEP'},k,new TextEncoder().encode(JSON.stringify(value))))}
 async function decrypt(ct){if(demo)return ct.trial;return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'RSA-OAEP'},privateKey,unbase64(ct))))}
@@ -948,8 +948,24 @@ async function join(name,label,mode="join"){
   const existing=await sdk.get(target);
   if(mode==='join'&&!existing.exists())throw Error('このFirebaseデータベースに部屋番号 '+label+' がありません。作成した人と参加する人が同じ最新版HTMLを使い、同じFirebaseプロジェクトに接続しているか確認してください。');
   let rejectReason='';
+  if(mode==='join'){
+   const r=existing.val();
+   if(!r||!r.players)throw Error('部屋のデータが不完全です。作成者に新しい部屋を作ってもらってください。');
+   const old=r.players[id];
+   if(!old&&Object.keys(r.players).length>=40)throw Error('この部屋は満員です。');
+   if(old&&r.stage!=='lobby'&&(old.pub?.n!==pubKey.n||old.pub?.e!==pubKey.e))throw Error('以前の参加情報と一致しません。');
+   const member={name:old&&r.stage!=='lobby'?old.name:name,pub:pubKey,joined:old?.joined||now()};
+   await sdk.update(target,{['players/'+id]:member,['presence/'+id]:{online:true}});
+   const updated=await sdk.get(target);
+   if(!updated.exists()||!updated.val()?.players?.[id])throw Error('参加データを保存できませんでした。');
+   roomRef=target;room=updated.val();activeSession++;resetTransient();render();
+   let lastRoomJSON=JSON.stringify(room);
+   roomUnsub=sdk.onValue(target,s=>{if(roomRef!==target)return;const r=s.val();if(!r?.players?.[userId]){disconnectLocal('ルームから退出しました。');return}const roomJSON=JSON.stringify(r);if(roomJSON===lastRoomJSON)return;lastRoomJSON=roomJSON;room=r;syncMarker();render()},e=>error(e));
+   await registerPresence();
+   return;
+  }
   const res=await sdk.runTransaction(target,r=>{
-   if(!r){if(mode!=='create'){rejectReason='部屋が見つかりません。部屋番号を確認してください。';return;}r=createRoom(label)}else if(mode==='create'){rejectReason='同じ部屋番号が既に使われています。';return;}
+   if(!r){if(mode!=='create'){rejectReason='参加処理中に部屋のデータが空になりました。通信状態を確認してください。';return;}r=createRoom(label)}else if(mode==='create'){rejectReason='同じ部屋番号が既に使われています。';return;}
    const old=r.players?.[id];
    // Rejoining with the saved device identity preserves the member ID, private card and vote.
    // New arrivals during a round join as spectators in the lobby.
@@ -962,7 +978,7 @@ async function join(name,label,mode="join"){
    const h=r.players[r.host];if(r.stage==='lobby'&&(!h||(!r.presence?.[r.host]?.online&&activePlayers(r).length===1)))r.host=id;
    return r;
   },{applyLocally:false});
-  if(!res.committed){const latest=await sdk.get(target);const state=latest.val();throw Error(rejectReason||(state?('参加処理が完了しませんでした（部屋の状態: '+(state.stage||'不明')+'）。もう一度お試しください。'):'部屋が見つかりません。部屋番号を確認してください。'));}
+  if(!res.committed){const latest=await sdk.get(target);const state=latest.val();throw Error((state?'参加処理が中断されました（部屋は存在します・状態: '+(state.stage||'不明')+'）。':'参加処理の後に部屋が消えました。')+(rejectReason?' '+rejectReason:''));}
   if(mode==='create'){
    const verified=await sdk.get(target);
    if(!verified.exists()||!verified.val()?.players?.[id])throw Error('部屋の保存を確認できませんでした。Firebaseの接続とルールを確認してください。');
