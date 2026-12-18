@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#faf8f3"><title>ゲーム</title><style>
+:root{--bg:#f5f3ee;--ink:#20252e;--muted:#777b82;--line:#e4e1da;--paper:#fff;--dark:#192033;--accent:#e8ad48;--green:#247961;--red:#b4414a;font-family:system-ui,-apple-system,"Noto Sans JP","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d29435;outline-offset:3px}button:disabled{opacity:.35;cursor:not-allowed}header{background:var(--dark);color:#fff;border-bottom:1px solid #363d4b}.top{max-width:1020px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:17px 22px;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.03em}.logo{background:var(--accent);color:var(--dark);width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:20px;font-weight:900}.top button{border:1px solid #656978;background:none;color:#fff;padding:8px 13px;border-radius:8px;font-size:13px}.top-actions{display:flex;gap:8px}main{max-width:830px;margin:0 auto;padding:30px 20px 52px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:22px}h1{margin:0;font-size:clamp(28px,5vw,40px);letter-spacing:-.04em;line-height:1.2}h2{font-size:22px;margin:0 0 16px}h3{font-size:16px;margin:0 0 10px}p{line-height:1.65;margin:0}.sub{color:var(--muted);font-size:14px;margin-top:7px}.cn{font-size:13px;color:var(--muted);margin-top:6px}.hide-cn .cn{display:none!important}.counter{text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}.counter strong{font-size:26px;color:var(--ink);display:block;font-variant-numeric:tabular-nums}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 5px 18px #23262e06;margin-bottom:15px}.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.setting{border:1px solid var(--line);border-radius:13px;padding:15px 12px}.setting label{font-weight:700;font-size:13px;color:var(--muted);display:block;margin-bottom:10px}.stepper{display:flex;align-items:center;justify-content:space-between;gap:8px}.stepper button{flex:0 0 34px;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#f9f8f5;font-size:23px;line-height:1}.stepper output{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.stepper small{font-size:12px;color:var(--muted);margin-left:2px}.split{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:22px;margin-bottom:10px}.split label{font-weight:750;font-size:15px}.small{font-size:12px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:#faf9f6;border-radius:999px;padding:9px 14px;font-size:14px;transition:.15s}.chip[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}.chip:hover{border-color:#9b9d9f}.namegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}input,select,textarea{border:1px solid var(--line);background:#faf9f6;border-radius:9px;padding:11px 12px;color:var(--ink);min-width:0;width:100%}.namegrid input{font-size:14px}details summary{cursor:pointer;font-size:14px;color:#525861;font-weight:700;margin-top:16px}details summary::marker{color:#9b9da0}.actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary,.ghost,.danger{width:100%;padding:15px 19px;border-radius:12px;font-weight:750;border:1px solid transparent;font-size:16px;min-height:48px}.primary{background:var(--dark);color:#fff}.primary:hover{background:#303a52}.primary.gold{background:var(--accent);color:var(--dark)}.primary.gold:hover{background:#f4bc58}.secondary{background:#fff;border-color:var(--line)}.secondary:hover{background:#f7f6f0}.ghost{background:transparent;border-color:transparent;color:var(--muted)}.danger{background:#fff7f7;border-color:#efd5d8;color:var(--red)}.note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px}.rules{margin-top:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}.rule{border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:#585d66}.rule strong{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}.center{text-align:center}.stage{max-width:600px;margin:auto}.progress{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;font-weight:650;margin-bottom:9px}.track{height:6px;background:#e4e0d8;border-radius:99px;overflow:hidden;margin-bottom:22px}.fill{height:100%;background:var(--green);border-radius:99px;transition:width .2s}.secret{border-radius:23px;background:var(--dark);color:#fff;min-height:300px;padding:32px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:16px}.secret:before,.secret:after{content:"";position:absolute;border:1px solid #ffffff12;width:250px;height:250px;border-radius:50%;pointer-events:none}.secret:before{left:-125px;top:-100px}.secret:after{right:-120px;bottom:-110px}.secret .hint{color:#bdc0ca;font-size:14px}.secret .cn{color:#bdc0ca}.lock{width:66px;height:66px;border:1px solid #ffffff33;border-radius:20px;display:grid;place-items:center;font-size:30px;margin-bottom:20px;color:var(--accent)}.secret h1{font-size:clamp(26px,6vw,46px);line-height:1.35;overflow-wrap:anywhere;max-width:100%}.secret .word{color:#ffd488;font-size:clamp(32px,8vw,58px);margin:24px 0;line-height:1.2}.timer{font-size:clamp(78px,18vw,128px);font-weight:830;letter-spacing:-.07em;line-height:1.05;font-variant-numeric:tabular-nums;margin:25px 0;color:var(--dark)}.timer.urgent{color:var(--red)}.clockline{height:8px;background:#eae7e0;border-radius:99px;overflow:hidden;margin-bottom:32px}.clockline i{display:block;background:var(--accent);height:100%;transition:width .15s}.question-list{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:10px}.question{font-size:13px;background:#f5f3ef;border-radius:7px;padding:7px 10px}.votegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vote{background:white;border:1px solid var(--line);border-radius:12px;min-height:65px;padding:13px;display:flex;align-items:center;gap:12px;text-align:left;font-weight:750;overflow-wrap:anywhere}.vote span:first-child{flex:none;background:#f0eee9;border-radius:9px;padding:8px;font-size:13px;color:#62676e}.vote.selected{border:2px solid var(--dark);background:#e9edf5;padding:12px}.outcome{background:var(--dark);color:#fff;padding:30px 20px;border-radius:21px;margin-bottom:15px}.outcome h1{color:#ffd488;margin-bottom:5px}.outcome .sub,.outcome .cn{color:#bdc0ca}.reveal-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.revealed{padding:18px 12px;background:#f7f8f6;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.revealed.wolf{background:#fff4e2;border-color:#f2d7a9}.revealed .word{font-size:clamp(19px,4.7vw,30px);font-weight:800;line-height:1.4;margin-top:9px}.result-row{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.result-row:last-child{border:0}.result-row .role{font-size:12px;font-weight:700;padding:5px 8px;border-radius:6px;background:#eaf3ef;color:#26644f}.result-row .role.wolf{background:#fff2da;color:#875214}.result-row .count{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.result-row .nm{overflow-wrap:anywhere}.bar{height:4px;background:#edeae3;border-radius:99px;margin-top:5px;overflow:hidden}.bar i{height:100%;background:#9aa4b8;display:block}.topic-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}.topic-table th,.topic-table td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.topic-table th{font-size:12px;color:var(--muted);position:sticky;top:0;background:white}.topic-table th:first-child{width:36px}.topic-table th:last-child{width:63px}.topic-wrap{max-height:55vh;overflow:auto;margin-top:12px}.used{color:#96999e;font-size:12px}.modal{border:0;padding:0;border-radius:20px;max-width:calc(100vw - 32px);width:650px;box-shadow:0 25px 70px #0004;color:var(--ink)}.modal::backdrop{background:#171b29a0}.modal-inner{padding:24px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{margin:0}.close{border:1px solid var(--line);background:#fff;border-radius:9px;font-size:21px;width:36px;height:36px;line-height:1}.hidden{display:none!important}.status{font-size:13px;color:#9b5e20;margin-top:9px;min-height:0}.status:empty{display:none}.foot{text-align:center;font-size:12px;color:#92908b;margin-top:22px}.wide{grid-column:1/-1}
+@media(max-width:540px){main{padding:22px 15px 38px}.top{padding:12px 15px}.brand{font-size:16px}.top button{padding:7px 9px}.card{padding:17px;border-radius:16px}.settings{gap:7px}.setting{padding:11px 7px}.stepper{gap:3px}.stepper button{width:29px;height:32px;flex-basis:29px}.stepper output{font-size:21px}.stepper small{font-size:10px}.setting label{font-size:12px}.namegrid{grid-template-columns:1fr 1fr}.rules{gap:9px}.rule{font-size:12px}.intro{align-items:center}.counter strong{font-size:22px}.chip{font-size:13px;padding:8px 11px}.secret{min-height:280px}.action{flex-wrap:wrap}.votegrid{gap:8px}.vote{padding:10px;gap:7px}.vote.selected{padding:9px}}
+
+.secret-question{font-size:clamp(110px,30vw,180px);font-weight:850;line-height:1;color:var(--accent)}
+/* Waiting room: avatars only, without individual rectangular member cards. */
+.lobby-circles{display:flex;flex-wrap:wrap;gap:16px 13px;justify-content:flex-start;margin:12px 0 8px}
+.lobby-person{width:72px;display:flex;flex-direction:column;align-items:center;position:relative}
+.lobby-person .avatar{width:62px;height:62px;font-size:15px;padding:5px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
+.lobby-person .kick{position:absolute;right:-4px;top:-7px;background:#fff;border-radius:50%;width:23px;height:23px;box-shadow:0 1px 5px #0002}
+.lobby-person.is-offline .avatar{opacity:.45}
+@media(max-width:540px){.lobby-circles{gap:13px 9px}.lobby-person{width:65px}.lobby-person .avatar{width:57px;height:57px;font-size:13px}}
+
+#startConfirm{background:#fff;color:#172033;opacity:1}#startConfirm #startQuestion{color:#172033!important;opacity:1!important;font-weight:850;font-size:clamp(22px,5vw,30px);line-height:1.4;text-shadow:none}
+
+.talk-people{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 6px}
+.talk-person{border:0;background:transparent;padding:0;border-radius:50%;opacity:1}
+.talk-person span{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#ece9e2;border:2px solid #d6d0c4;color:#252a35;font-size:15px;font-weight:800}
+.talk-person.has-voted span{background:#d8e9de;border-color:#83b89b}
+.talk-person:disabled{opacity:.45}
+.talk-person.has-voted:disabled{opacity:.8}.talk-person.my-choice span{border:5px solid #111!important;box-shadow:0 0 0 1px #111;background:#fff4d7}
+.vote-strip{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}.vote-strip-label{font-weight:900;font-size:18px;white-space:nowrap;color:var(--ink,#252a35)}.vote-strip .talk-people{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:0}.vote-strip .talk-person span{width:52px;height:52px}.vote-strip-label{display:inline-flex;align-items:center;gap:7px;font-size:19px;font-weight:900;letter-spacing:.035em;color:#e47c83;transform:rotate(-4deg);text-shadow:1px 2px 0 #fff,2px 3px 0 #f5d8d8}.vote-arrow{display:inline-flex;align-items:center;justify-content:center;font-size:26px;line-height:1;color:#ef9b43;filter:drop-shadow(1px 2px 0 #ffe2b6);transform:rotate(9deg);animation:voteArrowBounce 1.7s ease-in-out infinite}@keyframes voteArrowBounce{0%,100%{transform:translateX(0) rotate(9deg)}50%{transform:translateX(5px) rotate(9deg)}}@media(prefers-reduced-motion:reduce){.vote-arrow{animation:none}}
+/* 暗いのはページ背景のみ。カードと確認ポップは元の明るい配色。 */
+:root{--bg:#151b29}
+html,body{background:#151b29!important;color-scheme:light}
+.vote-strip-label{color:#c14a57;text-shadow:1px 2px 0 #fff,2px 3px 0 #f5d8d8}
+.vote-strip .talk-person.my-choice span{border:5px solid #176b80!important;box-shadow:0 0 0 1px #176b80}
+.modal{background:#fff!important;color:#20252e!important;border-color:#e4e1da!important}
+.modal h2,.modal p,.modal strong{color:#20252e!important}
+.modal .secondary{background:#fff;color:#20252e;border-color:#e4e1da}
+
+/* 投票した人の枠はアイコンから離して浮かせる */
+.vote-strip .talk-person.my-choice span{
+  border:2px solid #d6d0c4!important;
+  outline:5px solid #ffcf35!important;
+  outline-offset:6px!important;
+  box-shadow:0 0 0 10px rgba(15,20,30,.8)!important;
+}
+/* 時間切れを大きく表示 */
+.timer.time-up{font-size:clamp(46px,10vw,82px)!important;font-weight:1000!important;letter-spacing:.035em;line-height:1.15}
+.early-end-btn{display:flex;flex-direction:column;align-items:center;gap:7px;margin:28px auto 8px;padding:14px 22px;background:#fff0d5;color:#28242a;border:2px solid #f0b963;border-radius:16px;cursor:pointer;max-width:360px;width:100%;font-weight:900;box-shadow:0 4px 0 #d9a45b}.early-end-btn span{font-size:20px}.early-end-btn small{font-size:12px;line-height:1.5;font-weight:600;color:#68523d}.early-end-btn:hover{background:#ffe5b8}.peek-inside{position:absolute;bottom:12px;right:12px;z-index:2;width:auto;min-height:0;padding:7px 11px;border-radius:9px;border:1px solid #ffffff60;background:#ffffff1d;color:#fff;font-size:12px;font-weight:700;line-height:1.3;backdrop-filter:blur(4px)}.peek-inside:hover{background:#ffffff32}.tie-notice{font-size:1.05rem;font-weight:800;text-align:center;background:#fff4d6;color:#352819;border-radius:14px;padding:12px 16px;margin-bottom:14px;box-shadow:0 3px 12px #0002}
+/* Simple, readable result screen */
+.simple-result .outcome{padding:25px 16px!important;margin-bottom:12px}
+.simple-result .outcome h1{font-size:clamp(32px,7vw,45px)!important}
+.simple-result .outcome .sub{font-size:15px!important;margin-top:5px}
+.simple-result .card{padding:18px 20px;margin-bottom:12px}
+.simple-result .card h2{font-size:17px;margin-bottom:8px}
+.simple-result .revealed{padding:13px 8px}
+.simple-result .revealed .word{font-size:clamp(20px,5vw,28px);margin-top:5px}
+.simple-result .wolf-name{text-align:center;font-weight:800;margin-top:15px;font-size:16px;color:#293143}
+.simple-vote-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #e5e0d8;font-size:15px}
+.simple-vote-row:last-child{border-bottom:0}
+.simple-vote-row strong{white-space:nowrap;font-size:15px}
+.wolf-mark{font-size:14px}
+.ballot-card{padding:14px 20px!important}.ballot-row{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1.5fr);gap:8px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);font-size:clamp(14px,3.5vw,18px);font-weight:750;color:var(--ink)}.ballot-row:last-child{border-bottom:0}.ballot-row span{overflow-wrap:anywhere}.ballot-arrow{text-align:center;color:#a56c24;font-size:23px}.ballot-role{font-size:13px;font-weight:600;color:#636775}
+
+/* 結果：勝利ポップとかわいい投票リスト */
+.win-popup{background:#fff3cf;border:3px solid #f0b84e;border-radius:24px;text-align:center;padding:24px 14px;margin-bottom:18px;box-shadow:0 8px 0 #b97735,0 15px 30px #0002;color:#342b25}
+.win-popup .win-title{font-size:clamp(30px,8vw,48px);font-weight:950;line-height:1.25;letter-spacing:.015em}
+.win-popup.wolf-win{background:#f1e9ff;border-color:#ac91eb;box-shadow:0 8px 0 #7560ae,0 15px 30px #0002}
+.ballot-card{background:#fffdf8!important;border-radius:22px!important;padding:16px!important}
+.ballot-row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.4fr);gap:8px;align-items:center;padding:12px 14px;margin:8px 0;border:1px solid #efe5d4!important;border-radius:15px;background:#fff8e9;font-size:clamp(13px,3.7vw,17px);font-weight:800;color:#302c34}
+.ballot-row:nth-child(even){background:#f5f1ff;border-color:#e8def8!important}
+.ballot-row:last-child{border-bottom:1px solid #efe5d4!important}
+.ballot-arrow{font-size:24px;color:#da819c;text-align:center}
+.ballot-role{display:inline-block;margin-top:4px;padding:3px 7px;border-radius:999px;font-size:11px;font-weight:800;color:#52645a;background:#e4f2e9}
+.ballot-role.is-wolf{background:#f9dce8;color:#943d66}
+.ww-confetti{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+.ww-confetti i{position:absolute;top:-12vh;left:var(--x);width:var(--w);height:var(--h);border-radius:2px;background:var(--c);opacity:1;animation:ww-fall var(--d) linear var(--delay) both}
+@keyframes ww-fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:1}90%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin));opacity:0}}
+@media(prefers-reduced-motion:reduce){.ww-confetti i{animation-duration:3s!important}}
+
+/* Result ballots: simple single-column list, no pastel tiles */
+.simple-result .ballot-card{background:#fff!important;padding:8px 20px!important;border-radius:16px!important}
+.simple-result .ballot-row{display:grid!important;grid-template-columns:minmax(0,1fr) 26px minmax(0,1.4fr)!important;gap:8px!important;align-items:center!important;background:transparent!important;border:0!important;border-bottom:1px solid #e6e3df!important;border-radius:0!important;margin:0!important;padding:15px 0!important;color:#262c36!important;font-size:clamp(14px,3.7vw,17px)!important;box-shadow:none!important}
+.simple-result .ballot-row:last-child{border-bottom:0!important}
+.simple-result .ballot-arrow{color:#707987!important;font-size:20px!important;font-weight:700!important}
+.simple-result .ballot-voter,.simple-result .ballot-target{min-width:0;overflow-wrap:anywhere}
+.simple-result .ballot-role{display:block!important;width:max-content;max-width:100%;margin-top:4px!important;padding:0!important;background:transparent!important;color:#637064!important;font-size:12px!important;font-weight:650!important;border-radius:0!important}
+.simple-result .ballot-role.is-wolf{color:#a04c4c!important}
+.lobby-person.not-returned .avatar{opacity:.13!important;filter:grayscale(1)}
+
+/* Centered, minimal result voting list */
+.simple-result .ballot-card{background:#fffdf9!important;border-radius:20px!important;padding:18px 12px!important;text-align:center!important}
+.simple-result .ballot-row{display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;width:fit-content!important;max-width:100%!important;margin:0 auto!important;padding:12px 8px!important;background:transparent!important;border:0!important;border-bottom:1px solid #eee7df!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;font-size:clamp(14px,3.6vw,17px)!important;font-weight:750!important}
+.simple-result .ballot-row:last-child{border-bottom:0!important}
+.simple-result .ballot-voter,.simple-result .ballot-target{min-width:0!important;overflow-wrap:anywhere;text-align:center!important}
+.simple-result .ballot-arrow{color:#d18b70!important;font-size:18px!important;font-weight:700!important;flex:none!important}
+.simple-result .ballot-role{display:inline-block!important;width:auto!important;max-width:none!important;margin:0 0 0 5px!important;padding:2px 7px!important;border-radius:999px!important;background:#f0f1f3!important;color:#6a707b!important;font-size:11px!important;font-weight:700!important;white-space:nowrap!important;vertical-align:middle!important}
+.simple-result .ballot-role.is-wolf{background:#ffe8e9!important;color:#aa5361!important}
+
+/* Spacious, cute but restrained ballot list */
+.simple-result .ballot-card{padding:12px 22px!important}
+.simple-result .ballot-row{display:grid!important;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)!important;width:100%!important;max-width:530px!important;margin:0 auto!important;gap:12px!important;padding:16px 4px!important;justify-content:stretch!important}
+.simple-result .ballot-voter{text-align:right!important;padding-right:5px}
+.simple-result .ballot-target{text-align:left!important;padding-left:5px}
+.simple-result .ballot-arrow{display:grid!important;place-items:center!important;width:35px;height:35px;border-radius:50%;background:#fff0df!important;color:#df8c66!important;font-size:23px!important;transform:rotate(-8deg);justify-self:center}
+.simple-result .ballot-role{margin-left:4px!important}
+.reverse-card{padding:34px 24px!important}.reverse-emoji{font-size:58px;margin-bottom:10px}.reverse-sub{font-size:17px;margin:15px 0 25px;color:#4c5362}.reverse-wait{padding:20px 8px;color:#697184;font-weight:700}.reverse-card input{max-width:370px;text-align:center;font-size:19px;background:#fff}
+@media(max-width:420px){.simple-result .ballot-row{grid-template-columns:minmax(0,1fr) 42px minmax(0,1.15fr)!important;gap:5px!important}.simple-result .ballot-role{display:block!important;margin:3px 0 0!important;width:max-content!important}.simple-result .ballot-arrow{width:30px;height:30px}}
+.simple-result .ballot-arrow{transform:none!important;rotate:none!important;font-size:22px!important}.reverse-card{padding:28px 22px!important}.reverse-emoji{font-size:44px;margin-bottom:4px}.reverse-wait{padding:18px 8px}
+.reverse-question{font-size:1.45rem;margin:16px 0 20px;color:#242337}.reverse-choices{display:flex;gap:12px;justify-content:center}.reverse-choices button{flex:1;max-width:170px}.reverse-answered{margin-top:18px;font-weight:700;opacity:.65}
+.simple-result .wolf-unvoted{text-align:center;font-weight:800;font-size:18px;color:#30313a;padding:8px 4px 17px;margin-bottom:5px;border-bottom:1px solid #e9e6e0}
+.reverse-wait-cn{display:block;margin-top:5px}.reverse-cn-note{font-size:12px;line-height:1.55;color:#73737d;margin:8px 0 20px;text-align:center}.reverse-card h1{margin-bottom:0}.reverse-card+.ballot-card{margin-top:16px}.simple-result .ballot-topic{font-size:.78em;font-weight:400;white-space:normal;color:#736b80}.simple-result .ballot-row{grid-template-columns:minmax(0,1.5fr) 42px minmax(0,1fr)!important}.simple-result .ballot-voter{overflow-wrap:anywhere}
+
+/* Balanced ballot columns: keep the arrow at the true horizontal center. */
+.simple-result .ballot-row{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)!important;width:100%!important;max-width:530px!important;margin-inline:auto!important;justify-content:stretch!important}
+.simple-result .ballot-voter{text-align:right!important;padding-right:4px!important}
+.simple-result .ballot-target{text-align:left!important;padding-left:4px!important}
+.simple-result .ballot-arrow{justify-self:center!important;transform:none!important}
+@media(max-width:420px){.simple-result .ballot-row{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)!important;gap:6px!important}}
+.join-popup{width:min(360px,calc(100vw - 32px));border-radius:22px}.join-popup::backdrop{background:#101827a6}.join-popup .modal-inner{padding:26px}.join-popup input{text-align:center;font-size:22px;letter-spacing:.16em}.join-popup .error{margin-top:10px}
+/* Headerless game layout. */
+header{display:none!important}
+body.home-screen main{max-width:520px;padding-top:20px}
+.home-hero{text-align:center;margin:0 auto 5px;max-width:430px}
+
+.home-art{display:block;width:min(100%,350px);height:auto;margin:-4px auto -8px;filter:drop-shadow(0 10px 12px #0003)}
+.home-menu{max-width:440px;margin:0 auto;padding:23px!important;border-radius:25px!important;box-shadow:0 12px 0 #11172545,0 18px 35px #0003!important}
+.home-menu input{border-radius:13px;font-size:16px;text-align:center;padding:14px}
+.home-menu button{border-radius:15px;min-height:53px;box-shadow:0 4px 0 #0002}
+.home-menu button:disabled{box-shadow:none}
+@media(max-width:540px){body.home-screen main{padding-top:16px}.home-art{width:min(76vw,310px)}.home-menu{padding:18px!important}}
+
+/* Home screen: illustration is part of the game panel, not floating outside. */
+body.home-screen main{max-width:520px;padding-top:24px}
+.home-menu{overflow:hidden;max-width:440px;margin:0 auto;padding:0 22px 24px!important;border-radius:27px!important;background:#fffaf2!important;border:3px solid #fff0d8!important;box-shadow:0 10px 0 #11172545,0 20px 38px #0003!important}
+.home-scene{margin:0 -22px 21px;background:#eee2ff;border-bottom:4px solid #fff0d8;overflow:hidden}
+.home-art{display:block;width:100%;height:auto;margin:0;filter:none}
+.home-menu input{border-radius:14px;font-size:16px;text-align:center;padding:14px}
+.home-menu button{border-radius:15px;min-height:53px;box-shadow:0 4px 0 #0002}
+.home-menu button:disabled{box-shadow:none}
+@media(max-width:540px){body.home-screen main{padding-top:16px}.home-menu{padding:0 18px 20px!important}.home-scene{margin:0 -18px 18px}.home-art{width:100%}}
+
+/* お題の質問例 */
+.example-heading{text-align:center;font-size:17px;font-weight:800;color:#f5e7ff;margin:0 auto 10px}.example-buttons{display:flex;justify-content:center;gap:12px;margin:0 auto 22px;max-width:440px}
+.example-button{flex:1;min-width:0;padding:11px 8px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:#fff4cf;color:#493366;font-size:16px;font-weight:800;box-shadow:0 4px 0 #c7a6b5;cursor:pointer}
+.example-button{line-height:1.4}.example-button:active{transform:translateY(3px);box-shadow:0 1px 0 #c7a6b5}
+.example-dialog{border:0;padding:0;border-radius:23px;background:#fffdf7;color:#382e4a;box-shadow:0 20px 60px #0007;max-width:min(90vw,440px);width:100%}
+.example-dialog::backdrop{background:rgba(12,10,29,.65)}
+.example-modal{position:relative;text-align:center;padding:38px 28px 40px}
+.example-title{font-size:15px;font-weight:800;color:#a35e8c;margin-bottom:20px}
+.example-question{font-size:clamp(20px,5vw,27px);font-weight:850;line-height:1.6}
+.example-close{position:absolute;right:14px;top:12px;background:#f2e8f2;border:0;border-radius:50%;width:32px;height:32px;color:#55465e;font-size:22px;cursor:pointer}
+
+/* オフライン・端末を回すモード */
+.offline-entry-row{display:flex;justify-content:flex-end;margin-top:12px}
+.home-menu .offline-entry{width:118px;height:53px;min-height:53px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 7px;border:2px solid #dbb9d4;background:#f7e7f2;color:#54385d;border-radius:15px;line-height:1.2;box-shadow:0 4px 0 #c9a5bc;text-align:center}
+.offline-entry:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}.offline-entry .offline-cn-only{font-size:10px;font-weight:700;color:#54385d;line-height:1.5}
+.offline-card{max-width:440px;margin:18px auto;background:#fffaf2;color:#39334c;border-radius:24px;padding:24px;text-align:center}
+.offline-card h2{margin:4px 0 15px}.offline-card p{line-height:1.65}.offline-card .cn{font-size:12px;color:#77718a;margin:4px 0 18px}
+.offline-card .offline-big{font-size:35px;font-weight:900;margin:26px auto;overflow-wrap:anywhere}.offline-card .offline-timer{font-size:54px;font-weight:900;font-variant-numeric:tabular-nums}
+.offline-card .offline-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+.offline-card .offline-buttons button{min-height:50px;border-radius:12px}
+.offline-card .offline-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.offline-card .offline-list button{min-height:51px;border-radius:13px}
+.offline-card .offline-list button:disabled{opacity:.35}
+.offline-confirm-actions{display:flex;gap:10px;margin-top:24px}.offline-confirm-actions button{flex:1}.offline-layout{max-width:440px;margin:18px auto}.offline-layout .offline-card{margin:0 auto 14px}.offline-layout .offline-settings{padding-top:24px}.offline-layout .offline-settings .offline-time-controls{margin:0 0 20px}.offline-secret{margin:20px auto 18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}.offline-secret .word{margin:0}.offline-secret .word-cn{font-size:20px;margin-top:14px;color:#f3e1b9}.offline-name-list{display:grid;gap:9px;margin:12px 0}.offline-name-list input:disabled{background:#f1edf3;color:#665d71;opacity:1;cursor:not-allowed}.offline-name-list input{width:100%;height:46px;border:1px solid #d8d1db;border-radius:12px;background:#fff;padding:0 13px;font-size:16px;color:#39334c}.offline-name-actions{display:flex;justify-content:center;gap:10px}.offline-add{display:block;width:40px;height:40px;min-height:40px;margin:0;border:1px solid #d8d1db;border-radius:10px;background:#f8f0fb;color:#665077;font-size:23px;font-weight:700;padding:0;line-height:1}.offline-card{position:relative;padding-top:54px}.offline-card .offline-back{position:absolute;top:12px;left:12px;width:38px;height:38px;min-height:38px;padding:0;border:0;border-radius:10px;background:#f1eaf4;color:#6b6077;display:grid;place-items:center;font-size:25px;line-height:1}.offline-time-controls{justify-content:center;margin:8px 0 20px}.offline-time-controls .time-square{border:1px solid #d8d1db;border-radius:10px;background:#fff;color:#39334c}.offline-time-controls .time-square:disabled{opacity:.3}
+.offline-small-popup{width:min(340px,calc(100vw - 32px))}.offline-small-popup .modal-inner{padding:22px 18px}.offline-small-popup h2{font-size:19px;margin:0 0 18px}
+.offline-result .offline-result-detail{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;text-align:center}.offline-result .offline-major-label{font-weight:800;margin-top:20px;font-size:16px;color:#293143}.offline-result .revealed{margin-top:8px}.offline-result .word-cn{font-size:15px;margin-top:7px;color:#687080}
+</style>
+<style>
+main{max-width:790px}.login{max-width:420px;margin:42px auto}.field{margin-top:17px}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}.field input{height:51px;background:#fff}.brand small{color:#efbc63;font-size:10px;letter-spacing:.13em;margin-left:5px}.connection{display:flex;align-items:center;gap:6px;color:#ddd;font-size:12px}.dot{width:8px;height:8px;background:#999;border-radius:50%;display:inline-block;flex:none}.dot.live{background:#68ce9e}.dot.off{background:#e8aa56}.roomline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.roomline h1{font-size:30px;overflow-wrap:anywhere}.roomline .roommeta{font-size:13px;color:var(--muted);margin-top:5px}.memberlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.member{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfaf7}.avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.15;overflow:hidden;overflow-wrap:anywhere;padding:3px;background:#e8e9ee;border-radius:50%;color:#343e54}.membername{min-width:0;flex:1}.membername strong{display:block;overflow-wrap:anywhere;font-size:14px}.membername small{font-size:11px;color:var(--muted);display:block}.tag{font-size:11px;font-weight:650;color:#747a82;background:#eeede8;padding:5px 7px;border-radius:7px;white-space:nowrap}.tag.ok{color:#22664e;background:#e1f2e9}.tag.host{color:#825817;background:#f9e9cb}.tag.off{color:#a56a2a;background:#f7ecdb}.kick{font-size:13px;border:0;background:none;color:#a96b6b;padding:3px}.settings.online{grid-template-columns:1fr 1fr}.banner{padding:10px 13px;background:#fff3dc;border:1px solid #e8cf9d;border-radius:10px;color:#815a24;font-size:13px;margin-bottom:12px}.error{color:#b4414a;white-space:pre-line;text-align:center;font-size:13px;margin-top:12px}.roomtools{display:flex;gap:8px;flex-wrap:wrap}.roomtools button{font-size:12px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:white}.members-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.members-head h2{margin:0}.roomlabel{font-size:12px;color:var(--muted)}.busy{opacity:.6;pointer-events:none}.secret .word{overflow-wrap:anywhere}.statusline{font-size:14px;margin:12px 0;color:var(--muted)}.waiting{padding:16px;border-radius:12px;background:#f6f5f1;text-align:center;font-size:14px;color:#5d606b}.phase{font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.votedmark{margin:12px 0;color:var(--green);font-weight:700}.center .cn{margin-top:8px}.stepper button{font-size:22px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.section-title h2{margin:0}.offline{display:none}.roomline .tag{display:inline-block}.word-label{color:#c4c8d0;font-size:14px}.note a{color:inherit}.warningtext{font-size:12px;color:#8f6030;line-height:1.6}.roomtools button:disabled{opacity:.45}.error:empty{display:none}
+@media(max-width:540px){.login{margin:8px auto}.memberlist{grid-template-columns:1fr 1fr;gap:6px}.member{padding:9px 7px;gap:6px}.avatar{width:43px;height:43px;font-size:11px}.member .tag{font-size:10px;padding:3px 5px}.membername small{font-size:10px}.roomline h1{font-size:25px}.brand small{display:none}.connection{font-size:10px}.top{gap:8px}.top-actions{gap:5px}.top button{font-size:11px}.roomline{align-items:flex-start}.roomtools{justify-content:end}.settings.online .stepper button{width:32px}.timer{font-size:94px}}
+.demo-tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:7px;background:#f5f3eeed;border:1px solid var(--line);border-radius:14px;margin:0 0 16px;backdrop-filter:blur(8px)}
+.demo-tab{background:white;border:1px solid var(--line);border-radius:9px;min-height:53px;padding:7px 5px;font-weight:800;font-size:16px;line-height:1.1}
+.demo-tab[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}.demo-tab small{display:block;font-size:11px;font-weight:600;margin-top:4px;opacity:.85}.demo-tab .done{color:var(--green);font-weight:800}.demo-tab[aria-pressed=true] .done{color:#86e1b8}.demo-tab:disabled{opacity:.6}
+.note:empty{display:none}.login .card{margin-bottom:0}.login h1{font-size:32px}ruby{ruby-position:over}rt{font-size:.38em;font-weight:600;line-height:1.1;color:inherit}.word ruby{white-space:nowrap}
+.time-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:8px 0;background:none}.time-setting h2{margin:0}.time-controls{display:flex;align-items:center;gap:12px}.time-total{font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums}
+.time-setting-label{font-size:1.1rem;font-weight:750}
+.time-toggle{width:auto;min-width:74px;padding:9px 12px;border-radius:12px;border:1px solid rgba(150,163,188,.38);background:transparent;color:inherit;font-size:.9rem;font-weight:700;transition:background .15s,border-color .15s}
+.time-square{min-width:40px;width:40px;height:40px;padding:0;font-size:1.4rem}.time-toggle.selected{background:#d8ac57;border-color:#d8ac57;color:#1b2331}
+.time-toggle:disabled{opacity:.65;cursor:default}
+/* 非ホストの時間調整ボタンをさらに薄く表示 */
+.time-controls.nonhost .time-toggle:disabled{opacity:.16;background:#f5f5f5;border-color:#e9e9e9;color:#9ca3af}.time-toggle-symbol{font-size:1.2em}
+
+#startConfirm{background:#fff;color:#172033;opacity:1}#startConfirm #startQuestion{color:#172033!important;opacity:1!important;font-weight:850;font-size:clamp(22px,5vw,30px);line-height:1.4;text-shadow:none}
+
+/* 投票した人の枠はアイコンから離して浮かせる */
+.vote-strip .talk-person.my-choice span{
+  border:2px solid #d6d0c4!important;
+  outline:5px solid #ffcf35!important;
+  outline-offset:6px!important;
+  box-shadow:0 0 0 10px rgba(15,20,30,.8)!important;
+}
+/* 時間切れを大きく表示 */
+.timer.time-up{font-size:clamp(46px,10vw,82px)!important;font-weight:1000!important;letter-spacing:.035em;line-height:1.15}
+.early-end-btn{display:flex;flex-direction:column;align-items:center;gap:7px;margin:28px auto 8px;padding:14px 22px;background:#fff0d5;color:#28242a;border:2px solid #f0b963;border-radius:16px;cursor:pointer;max-width:360px;width:100%;font-weight:900;box-shadow:0 4px 0 #d9a45b}.early-end-btn span{font-size:20px}.early-end-btn small{font-size:12px;line-height:1.5;font-weight:600;color:#68523d}.early-end-btn:hover{background:#ffe5b8}
+/* 本投票: 二重色の枠を廃止し、離れた単色の輪だけを表示 */
+.talk-person.my-choice span,
+.vote-strip .talk-person.my-choice span,
+.talk-person.my-choice:focus span{
+  border:2px solid #d6d0c4!important;
+  outline:5px solid #f6c945!important;
+  outline-offset:5px!important;
+  box-shadow:none!important;
+  background:#ece9e2!important;
+}
+/* 結果発表: 明るいパネルに濃い文字で可読性を確保 */
+.outcome{
+  background:#fff8e9!important;
+  color:#222b3a!important;
+  border:2px solid #e7c67f!important;
+  box-shadow:0 7px 22px #0002;
+  padding:32px 20px!important;
+}
+.outcome h1{
+  color:#243149!important;
+  font-size:clamp(32px,7vw,48px)!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  text-shadow:none!important;
+}
+.outcome .sub,.outcome .cn{
+  color:#38465a!important;
+  font-size:clamp(15px,3vw,19px)!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+.outcome .cn{margin-top:12px!important}
+.tie-notice{font-size:1.05rem;font-weight:800;text-align:center;background:#fff4d6;color:#352819;border-radius:14px;padding:12px 16px;margin-bottom:14px;box-shadow:0 3px 12px #0002}.ballot-card{padding:14px 20px!important}.ballot-row{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1.5fr);gap:8px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);font-size:clamp(14px,3.5vw,18px);font-weight:750;color:var(--ink)}.ballot-row:last-child{border-bottom:0}.ballot-row span{overflow-wrap:anywhere}.ballot-arrow{text-align:center;color:#a56c24;font-size:23px}.ballot-role{font-size:13px;font-weight:600;color:#636775}
+.lobby-person.not-returned .avatar{opacity:.13!important;filter:grayscale(1)}
+
+/* Spacious, cute but restrained ballot list */
+.simple-result .ballot-card{padding:12px 22px!important}
+.simple-result .ballot-row{display:grid!important;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)!important;width:100%!important;max-width:530px!important;margin:0 auto!important;gap:12px!important;padding:16px 4px!important;justify-content:stretch!important}
+.simple-result .ballot-voter{text-align:right!important;padding-right:5px}
+.simple-result .ballot-target{text-align:left!important;padding-left:5px}
+.simple-result .ballot-arrow{display:grid!important;place-items:center!important;width:35px;height:35px;border-radius:50%;background:#fff0df!important;color:#df8c66!important;font-size:23px!important;transform:rotate(-8deg);justify-self:center}
+.simple-result .ballot-role{margin-left:4px!important}
+.reverse-card{padding:34px 24px!important}.reverse-emoji{font-size:58px;margin-bottom:10px}.reverse-sub{font-size:17px;margin:15px 0 25px;color:#4c5362}.reverse-wait{padding:20px 8px;color:#697184;font-weight:700}.reverse-card input{max-width:370px;text-align:center;font-size:19px;background:#fff}
+@media(max-width:420px){.simple-result .ballot-row{grid-template-columns:minmax(0,1fr) 42px minmax(0,1.15fr)!important;gap:5px!important}.simple-result .ballot-role{display:block!important;margin:3px 0 0!important;width:max-content!important}.simple-result .ballot-arrow{width:30px;height:30px}}
+.simple-result .ballot-arrow{transform:none!important;rotate:none!important;font-size:22px!important}.reverse-card{padding:28px 22px!important}.reverse-emoji{font-size:44px;margin-bottom:4px}.reverse-wait{padding:18px 8px}
+.simple-result .ballot-topic{font-size:.78em;font-weight:400;white-space:normal;color:#736b80}.simple-result .ballot-row{grid-template-columns:minmax(0,1.5fr) 42px minmax(0,1fr)!important}.simple-result .ballot-voter{overflow-wrap:anywhere}
+
+/* Balanced ballot columns: keep the arrow at the true horizontal center. */
+.simple-result .ballot-row{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)!important;width:100%!important;max-width:530px!important;margin-inline:auto!important;justify-content:stretch!important}
+.simple-result .ballot-voter{text-align:right!important;padding-right:4px!important}
+.simple-result .ballot-target{text-align:left!important;padding-left:4px!important}
+.simple-result .ballot-arrow{justify-self:center!important;transform:none!important}
+@media(max-width:420px){.simple-result .ballot-row{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)!important;gap:6px!important}}
+.join-popup{width:min(360px,calc(100vw - 32px));border-radius:22px}.join-popup::backdrop{background:#101827a6}.join-popup .modal-inner{padding:26px}.join-popup input{text-align:center;font-size:22px;letter-spacing:.16em}.join-popup .error{margin-top:10px}
+#firebase-pending{position:fixed;right:7px;bottom:5px;z-index:9999;background:none;color:#536078;border:0;border-radius:0;padding:0;font-size:9px;font-weight:400;letter-spacing:0;box-shadow:none;opacity:.38;pointer-events:none}
+#firebase-pending[hidden]{display:none!important}
+</style></head><body>
+
+<main id="app"></main><div id="firebase-pending" hidden>-/-</div>
+<script>
+'use strict';
+const raw=`コーヒー|コーラ
+卵焼き|クレープ
+おにぎり|サンドイッチ
+レモン|梅干し
+アイスクリーム|ヨーグルト
+餃子|肉まん
+ポップコーン|ポテトチップス
+焼肉|バーベキュー
+ドーナツ|ベーグル
+チョコレート|コーヒー
+カレー|麻婆豆腐
+牛乳|豆乳
+おかゆ|スープ
+ガム|飴
+プリン|茶碗蒸し
+水族館|美術館
+図書館|本屋
+遊園地|ショッピングモール
+試着室|トイレ
+美容院|歯医者
+カフェ|友達の家
+ホテル|病院
+体育館|コンサート会場
+駅|空港
+教室|映画館
+公園|大学
+動物園|ペットショップ
+温泉|プール
+コンビニ|自動販売機
+教室|レストラン
+枕|ぬいぐるみ
+カーテン|傘
+鏡|カメラ
+カレンダー|時間割
+マスク|サングラス
+ドライヤー|扇風機
+冷蔵庫|自動販売機
+財布|スマホ
+パスポート|学生証
+洗濯機|食洗機
+手袋|靴下
+歯ブラシ|くし
+ティッシュ|タオル
+リュック|スーツケース
+イヤホン|耳栓
+ノート|アルバム
+石けん|シャンプー
+ほうき|掃除機
+お弁当箱|筆箱
+宿題|部屋の掃除
+歯磨き|洗顔
+散歩|買い物
+旅行|引っ越し
+写真を撮る|日記を書く
+電話する|オンライン授業
+昼寝|お風呂に入る
+歌を歌う|外国語を話す
+本を読む|映画を見る
+運動|ダイエット
+洗濯|食器洗い
+料理を作る|プレゼントを選ぶ
+勉強|アルバイト
+先生|お母さん
+先輩|お兄さん
+親友|恋人
+文化祭|運動会
+大学受験|就職活動
+遅刻|忘れ物
+発表|面接
+テスト|試合
+掃除当番|アルバイト
+誕生日|卒業式
+花火大会|コンサート
+お花見|ピクニック
+結婚式|同窓会
+飛行機|ジェットコースター
+登山|マラソン
+鬼ごっこ|サッカー
+お化け屋敷|歯医者
+カラオケ|お風呂
+お年玉|アルバイト
+ゲーム|テスト
+バス旅行|遠足
+サイクリング|ジョギング
+映画|夢
+ペットを飼う|植物を育てる
+バス|エレベーター
+花火|雷
+アイスクリーム|雪
+赤ちゃん|子犬
+交通渋滞|満員電車
+虫歯|失恋
+タクシー|料理の配達
+カレー|シチュー
+ラーメン|焼きそば
+ピザ|グラタン
+寿司|刺身
+焼き魚|焼肉
+ショートケーキ|チーズケーキ
+コーヒー|紅茶
+みかん|りんご
+味噌汁|コーンスープ
+唐揚げ|天ぷら
+カレーパン|焼きそばパン
+梨|柿
+ドーナツ|バームクーヘン
+パンケーキ|クレープ
+食パン|フランスパン
+ゼリー|ヨーグルト
+いちご|さくらんぼ
+スイカ|メロン
+オムライス|チャーハン
+肉まん|春巻き
+コンビニ|スーパー
+カフェ|ファミレス
+学校|塾
+映画館|劇場
+銭湯|温泉
+駅|バス停
+美容院|写真館
+郵便局|銀行
+博物館|科学館
+ショッピングモール|デパート
+交番|消防署
+海|プール
+ホテル|旅館
+本屋|文房具店
+金魚|カメ
+カラス|ネコ
+リス|インコ
+パンダ|コアラ
+イルカ|クジラ
+ペンギン|アザラシ
+カモ|カメ
+ウマ|ラクダ
+ネズミ|カエル
+クラゲ|ヒトデ
+マフラー|手袋
+階段|坂道
+メガネ|帽子
+はさみ|カッター
+扇風機|エアコン
+スマホ|パソコン
+枕|毛布
+冷蔵庫|食器棚
+鏡|体重計
+傘|レインコート
+自転車|バイク
+フェリー|夜行バス
+バス|タクシー`;
+const categories=['食べ物','場所・施設','身の回りの物','日常生活','学校・人間関係','イベント・趣味','変わったお題'];
+const bounds=[15,30,50,65,75,90,100];
+const originalIds=Array.from({length:100},(_,i)=>i+1).filter(id=>![45,51,59,75,91,99,100].includes(id));
+const pairs=raw.split('\n').map((s,i)=>({id:i+1,words:s.split('|'),cat:bounds.findIndex(n=>originalIds[i]<=n)}));
+const chinesePairs=`咖啡|可乐
+煎蛋卷|可丽饼
+饭团|三明治
+柠檬|酸梅干
+冰淇淋|酸奶
+饺子|肉包
+爆米花|薯片
+烤肉|烧烤
+甜甜圈|贝果
+巧克力|咖啡
+咖喱|麻婆豆腐
+牛奶|豆浆
+粥|汤
+口香糖|糖果
+布丁|蒸蛋
+水族馆|美术馆
+图书馆|书店
+游乐园|购物中心
+试衣间|厕所
+理发店|牙科诊所
+咖啡馆|朋友家
+酒店|医院
+体育馆|演唱会场馆
+车站|机场
+教室|电影院
+公园|大学
+动物园|宠物店
+温泉|游泳池
+便利店|自动售货机
+教室|餐厅
+枕头|毛绒玩具
+窗帘|雨伞
+镜子|相机
+日历|课程表
+口罩|太阳镜
+吹风机|电风扇
+冰箱|自动售货机
+钱包|手机
+护照|学生证
+洗衣机|洗碗机
+手套|袜子
+牙刷|梳子
+纸巾|毛巾
+双肩包|行李箱
+耳机|耳塞
+笔记本|相册
+肥皂|洗发水
+扫帚|吸尘器
+饭盒|笔袋
+作业|打扫房间
+刷牙|洗脸
+散步|购物
+旅行|搬家
+拍照|写日记
+打电话|线上课
+午睡|泡澡
+唱歌|说外语
+看书|看电影
+运动|减肥
+洗衣服|洗碗
+做菜|挑选礼物
+学习|兼职
+老师|妈妈
+学长学姐|哥哥
+挚友|恋人
+文化节|运动会
+大学入学考试|求职
+迟到|忘带东西
+发表|面试
+考试|比赛
+值日打扫|兼职
+生日|毕业典礼
+烟花大会|演唱会
+赏樱花|野餐
+婚礼|同学聚会
+飞机|过山车
+登山|马拉松
+捉迷藏追逐游戏|足球
+鬼屋|牙科诊所
+卡拉OK|泡澡
+压岁钱|兼职
+游戏|考试
+乘巴士旅行|郊游
+骑自行车|慢跑
+电影|梦
+养宠物|种植物
+公交车|电梯
+烟花|雷电
+冰淇淋|雪
+婴儿|小狗
+交通堵塞|拥挤的电车
+蛀牙|失恋
+出租车|外卖
+咖喱|炖菜
+拉面|炒面
+披萨|焗烤
+寿司|生鱼片
+烤鱼|烤肉
+奶油蛋糕|芝士蛋糕
+咖啡|红茶
+橘子|苹果
+味噌汤|玉米浓汤
+炸鸡块|天妇罗
+咖喱面包|炒面面包
+梨|柿子
+甜甜圈|年轮蛋糕
+松饼|可丽饼
+吐司面包|法棍面包
+果冻|酸奶
+草莓|樱桃
+西瓜|甜瓜
+蛋包饭|炒饭
+肉包|春卷
+便利店|超市
+咖啡馆|家庭餐厅
+学校|补习班
+电影院|剧院
+公共浴池|温泉
+车站|公交站
+美容院|照相馆
+邮局|银行
+博物馆|科学馆
+购物中心|百货商店
+派出所|消防站
+大海|游泳池
+酒店|日式旅馆
+书店|文具店
+金鱼|乌龟
+乌鸦|猫
+松鼠|鹦鹉
+熊猫|考拉
+海豚|鲸鱼
+企鹅|海豹
+鸭子|乌龟
+马|骆驼
+老鼠|青蛙
+水母|海星
+围巾|手套
+楼梯|坡道
+眼镜|帽子
+剪刀|美工刀
+电风扇|空调
+手机|电脑
+枕头|毛毯
+冰箱|碗柜
+镜子|体重秤
+雨伞|雨衣
+自行车|摩托车
+渡轮|夜间巴士
+公交车|出租车`.trim().split('\n').map(x=>x.split('|'));
+const kanjiReadings = {"卵焼": "たまごや", "梅干": "うめぼ", "餃子": "ぎょうざ", "肉": "にく", "焼肉": "やきにく", "麻婆豆腐": "まーぼーどうふ", "牛乳": "ぎゅうにゅう", "豆乳": "とうにゅう", "飴": "あめ", "茶碗蒸": "ちゃわんむ", "水族館": "すいぞくかん", "美術館": "びじゅつかん", "図書館": "としょかん", "本屋": "ほんや", "遊園地": "ゆうえんち", "試着室": "しちゃくしつ", "美容院": "びよういん", "歯医者": "はいしゃ", "友達": "ともだち", "家": "いえ", "病院": "びょういん", "体育館": "たいいくかん", "会場": "かいじょう", "駅": "えき", "空港": "くうこう", "教室": "きょうしつ", "映画館": "えいがかん", "公園": "こうえん", "大学": "だいがく", "動物園": "どうぶつえん", "温泉": "おんせん", "自動販売機": "じどうはんばいき", "枕": "まくら", "傘": "かさ", "鏡": "かがみ", "時間割": "じかんわり", "扇風機": "せんぷうき", "冷蔵庫": "れいぞうこ", "財布": "さいふ", "学生証": "がくせいしょう", "洗濯機": "せんたくき", "食洗機": "しょくせんき", "手袋": "てぶくろ", "靴下": "くつした", "歯": "は", "窓": "まど", "耳栓": "みみせん", "石": "せっ", "掃除機": "そうじき", "弁当箱": "べんとうばこ", "筆箱": "ふでばこ", "料理": "りょうり", "化粧": "けしょう", "宿題": "しゅくだい", "部屋": "へや", "掃除": "そうじ", "歯磨": "はみが", "洗顔": "せんがん", "散歩": "さんぽ", "買": "か", "物": "もの", "旅行": "りょこう", "引": "ひ", "写真": "しゃしん", "撮": "と", "日記": "にっき", "書": "か", "電話": "でんわ", "授業": "じゅぎょう", "昼寝": "ひるね", "風呂": "ふろ", "入": "はい", "我慢": "がまん", "眠気": "ねむけ", "歌": "うた", "外国語": "がいこくご", "話": "はな", "本": "ほん", "読": "よ", "映画": "えいが", "見": "み", "運動": "うんどう", "洗濯": "せんたく", "食器": "しょっき", "作": "つく", "選": "えら", "勉強": "べんきょう", "先生": "せんせい", "母": "かあ", "先輩": "せんぱい", "兄": "にい", "親友": "しんゆう", "恋人": "こいびと", "文化祭": "ぶんかさい", "運動会": "うんどうかい", "受験": "じゅけん", "就職活動": "しゅうしょくかつどう", "遅刻": "ちこく", "忘": "わ", "発表": "はっぴょう", "面接": "めんせつ", "試合": "しあい", "当番": "とうばん", "褒": "ほ", "好": "す", "誕生日": "たんじょうび", "卒業式": "そつぎょうしき", "花火大会": "はなびたいかい", "花見": "はなみ", "結婚式": "けっこんしき", "同窓会": "どうそうかい", "飛行機": "ひこうき", "登山": "とざん", "鬼": "おに", "屋敷": "やしき", "年玉": "としだま", "遠足": "えんそく", "夢": "ゆめ", "飼": "か", "植物": "しょくぶつ", "育": "そだ", "目覚": "めざ", "時計": "どけい", "花火": "はなび", "雷": "かみなり", "雪": "ゆき", "赤": "あか", "子犬": "こいぬ", "交通渋滞": "こうつうじゅうたい", "満員電車": "まんいんでんしゃ", "虫歯": "むしば", "失恋": "しつれん", "配達": "はいたつ", "下手": "へた", "苦手": "にがて", "人": "ひと"};
+const readingKeys=Object.keys(kanjiReadings).sort((a,b)=>b.length-a.length);
+function withFurigana(value){
+  let out='',i=0;
+  while(i<value.length){
+    const key=readingKeys.find(k=>value.startsWith(k,i));
+    if(key){out+='<ruby>'+esc(key)+'<rt>'+esc(kanjiReadings[key])+'</rt></ruby>';i+=key.length;}
+    else {out+=esc(value[i]);i++;}
+  }
+  return out;
+}
+const translations=new Map();raw.trim().split('\n').forEach((line,i)=>line.split('|').forEach((word,j)=>translations.set(word,chinesePairs[i][j])));
+const translated=w=>translations.get(w)||'';
+// 各ペアに共通の質問を用意。どちらのお題でも自然に答えられ、質問だけでは役割がわからない。
+// N4程度の短い質問。片方の答えを連想させる具体的なヒントは避ける。
+const pairQuestions=`いつ 飲みますか？|家でも 飲みますか？|よく 買いますか？
+朝 食べますか？|自分で 作りますか？|どこで 食べますか？
+朝 食べますか？|どこで 買いますか？|一人で 食べますか？
+よく 食べますか？|どこで 買いますか？|どんな 味ですか？
+朝 食べますか？|どこで 買いますか？|毎日 食べますか？
+家でも 食べますか？|よく 買いますか？|何人で 食べますか？
+家で 食べますか？|よく 買いますか？|一人で 食べますか？
+何人で 食べますか？|家でも しますか？|よく 食べますか？
+朝 食べますか？|どこで 買いますか？|自分で 作りますか？
+よく 買いますか？|どんな 味ですか？|家に ありますか？
+辛いですか？|自分で 作りますか？|どこで 食べますか？
+朝 飲みますか？|よく 買いますか？|毎日 飲みますか？
+朝 食べますか？|自分で 作りますか？|温かいですか？
+よく 買いますか？|持って いますか？|どこで 買いますか？
+家で 食べますか？|自分で 作りますか？|温かいですか？
+行ったことが ありますか？|だれと 行きますか？|何時間 いますか？
+よく 行きますか？|一人で 行きますか？|何時間 いますか？
+友達と 行きますか？|何時間 いますか？|よく 行きますか？
+一人で 入りますか？|何分ぐらい いますか？|よく 使いますか？
+行ったことが ありますか？|何分ぐらい かかりますか？|緊張しますか？
+友達と 行きますか？|何時間 いますか？|落ち着きますか？
+行ったことが ありますか？|何日 いますか？|一人で 行きますか？
+友達と 行きますか？|人が 多いですか？|何時間 いますか？
+よく 行きますか？|人が 多いですか？|長く 待ちますか？
+一人で 行きますか？|何時間 いますか？|静かですか？
+よく 行きますか？|何時間 いますか？|広いですか？
+行ったことが ありますか？|子どもも 行きますか？|何時間 いますか？
+友達と 行きますか？|長く いますか？|楽しいですか？
+よく 使いますか？|何時ごろ 使いますか？|便利ですか？
+一人で 行きますか？|何時間 いますか？|人が 多いですか？
+持って いますか？|毎日 使いますか？|大きいですか？
+家に ありますか？|いつ 使いますか？|持って 行きますか？
+毎日 使いますか？|持って いますか？|高いですか？
+毎日 見ますか？|家に ありますか？|大きいですか？
+毎日 使いますか？|外でも 使いますか？|持って いますか？
+家で 使いますか？|電気を 使いますか？|夏に よく 使いますか？
+よく 使いますか？|大きいですか？|電気を 使いますか？
+毎日 使いますか？|いつも 持って いますか？|なくしたことが ありますか？
+持って いますか？|いつ 使いますか？|なくしたことが ありますか？
+毎日 使いますか？|家に ありますか？|高いですか？
+冬に 使いますか？|何色を 持って いますか？|いくつ 持って いますか？
+毎日 使いますか？|どこで 買いますか？|旅行にも 持って 行きますか？
+毎日 使いますか？|家に ありますか？|外でも 使いますか？
+旅行に 持って 行きますか？|何個 持って いますか？|大きいですか？
+毎日 使いますか？|一人で 使いますか？|持って いますか？
+よく 見ますか？|大切に していますか？|どこに ありますか？
+毎日 使いますか？|どこで 買いますか？|旅行に 持って 行きますか？
+使ったことが ありますか？|毎日 使いますか？|電気を 使いますか？
+毎日 持って 行きますか？|どこで 買いましたか？|大きいですか？
+毎日 しますか？|どのくらい 時間が かかりますか？|一人で しますか？
+毎日 しますか？|朝 しますか？|何分 かかりますか？
+一人で しますか？|週末に しますか？|何時間 かかりますか？
+何回 したことが ありますか？|だれと しますか？|準備が 大変ですか？
+よく しますか？|いつ しますか？|一人で しますか？
+よく しますか？|何分 ぐらい しますか？|だれと しますか？
+よく しますか？|何分 ぐらい しますか？|どこで しますか？
+よく しますか？|どこで しますか？|一人で しますか？
+毎日 しますか？|一人で しますか？|何時間 ぐらい しますか？
+毎日 しますか？|どこで しますか？|一人で しますか？
+よく しますか？|何分 ぐらい しますか？|大変ですか？
+だれの ために しますか？|時間が かかりますか？|楽しいですか？
+週に 何回 しますか？|大変ですか？|何時間 しますか？
+よく 会いますか？|話しやすいですか？|何を よく 話しますか？
+よく 会いますか？|年が 近いですか？|何を 話しますか？
+よく 会いますか？|一緒に 出かけますか？|何を 話しますか？
+参加したことが ありますか？|何人 ぐらい いますか？|準備は 大変ですか？
+準備に 時間が かかりますか？|緊張しますか？|何回 しますか？
+困ったことが ありますか？|どうしたら いいですか？|よく ありますか？
+緊張しますか？|準備が 必要ですか？|何分 かかりますか？
+緊張しますか？|何分 ぐらい かかりますか？|準備を しますか？
+週に 何回 しますか？|何時間 しますか？|一人で しますか？
+参加したことが ありますか？|何人 ぐらい いますか？|楽しいですか？
+行ったことが ありますか？|だれと 行きますか？|人が 多いですか？
+友達と 行きますか？|何時間 いますか？|準備を しますか？
+行ったことが ありますか？|何人 ぐらい 来ますか？|何時間 かかりますか？
+乗ったことが ありますか？|怖いですか？|何分 ぐらい ですか？
+したことが ありますか？|疲れますか？|一人で しますか？
+子どもの ときに しましたか？|何人で しますか？|疲れますか？
+行ったことが ありますか？|怖いですか？|一人で 行きますか？
+一人で 行きますか？|何時間 いますか？|よく 行きますか？
+うれしいですか？|何に 使いますか？|どのくらい もらいますか？
+緊張しますか？|何時間 しますか？|一人で しますか？
+だれと 行きますか？|何日 ぐらい ですか？|楽しいですか？
+週に 何回 しますか？|どこで しますか？|疲れますか？
+覚えていますか？|人に 話しますか？|楽しいですか？
+毎日 世話を しますか？|何年 ぐらい 続けますか？|大変ですか？
+よく 乗りますか？|一人で 乗りますか？|長く 待ちますか？
+見たことが ありますか？|怖いですか？|音が 大きいですか？
+冷たいですか？|見たことが ありますか？|すぐ なくなりますか？
+かわいいですか？|毎日 世話を しますか？|一人で いられますか？
+経験したことが ありますか？|何分 ぐらい 続きますか？|疲れますか？
+経験したことが ありますか？|どんな 気持ちに なりますか？|どうしたら いいと 思いますか？
+よく 利用しますか？|便利ですか？|いくら かかりますか？
+家で 作りますか？|温かいですか？|よく 食べますか？
+どこで 食べますか？|一人で 食べますか？|よく 食べますか？
+家で 作りますか？|温かいですか？|何人で 食べますか？
+よく 食べますか？|どこで 食べますか？|高いですか？
+家で 食べますか？|何人で 食べますか？|よく 食べますか？
+どこで 買いますか？|誕生日に 食べますか？|自分で 作りますか？
+朝 飲みますか？|一日に 何回 飲みますか？|温かいですか？
+毎日 食べますか？|どこで 買いますか？|いくつ 食べますか？
+家で 作りますか？|いつ 飲みますか？|温かいですか？
+家でも 作りますか？|よく 食べますか？|何人で 食べますか？
+朝 食べますか？|どこで 買いますか？|よく 食べますか？
+どこで 買いますか？|よく 食べますか？|どんな 味ですか？
+朝 食べますか？|どこで 買いますか？|自分で 作りますか？
+朝 食べますか？|自分で 作りますか？|よく 食べますか？
+朝 食べますか？|どこで 買いますか？|毎日 食べますか？
+冷たいですか？|よく 食べますか？|どこで 買いますか？
+よく 食べますか？|何個 食べますか？|高いですか？
+夏に よく 食べますか？|よく 買いますか？|大きいですか？
+家で 作りますか？|朝 食べますか？|よく 食べますか？
+朝 食べますか？|家でも 作りますか？|どこで 買いますか？
+何時ごろ 行きますか？|週に 何回 行きますか？|便利ですか？
+友達と 行きますか？|何時間 いますか？|よく 行きますか？
+何歳から 行きますか？|週に 何回 行きますか？|宿題が ありますか？
+行ったことが ありますか？|だれと 行きますか？|何時間 いますか？
+よく 行きますか？|何時間 いますか？|一人で 行きますか？
+よく 使いますか？|長く 待ちますか？|人が 多いですか？
+行ったことが ありますか？|何分 ぐらい かかりますか？|予約を しますか？
+よく 行きますか？|何分 ぐらい 待ちますか？|一人で 行きますか？
+行ったことが ありますか？|何時間 いますか？|子どもも 行きますか？
+よく 行きますか？|何時まで 開いて いますか？|広いですか？
+行ったことが ありますか？|何時から 開いて いますか？|人が 多いですか？
+夏に 行きますか？|友達と 行きますか？|楽しいですか？
+泊まったことが ありますか？|何日 ぐらい 泊まりますか？|予約が 必要ですか？
+よく 行きますか？|家の 近くに ありますか？|何分 ぐらい いますか？
+飼ったことが ありますか？|家で 飼えますか？|何年 ぐらい 生きますか？
+見たことが ありますか？|近くで 見ましたか？|怖いですか？
+見たことが ありますか？|家で 飼えますか？|かわいいですか？
+見たことが ありますか？|どこで 見ましたか？|かわいいですか？
+見たことが ありますか？|大きいですか？|怖いですか？
+見たことが ありますか？|かわいいですか？|どこで 見ましたか？
+見たことが ありますか？|どこで 見ましたか？|かわいいですか？
+乗ったことが ありますか？|どこで 見ましたか？|大きいですか？
+見たことが ありますか？|家の 近くに いますか？|怖いですか？
+見たことが ありますか？|大きいですか？|触ったことが ありますか？
+冬に 使いますか？|何色を 持って いますか？|よく 買いますか？
+毎日 使いますか？|長いですか？|大変ですか？
+毎日 使いますか？|家の 中でも 使いますか？|何色を 持って いますか？
+使ったことが ありますか？|家に ありますか？|怖いですか？
+夏に 使いますか？|家に ありますか？|電気を 使いますか？
+毎日 使いますか？|高いですか？|何年 使っていますか？
+家に ありますか？|いつ 使いますか？|大きいですか？
+家に ありますか？|毎日 使いますか？|高いですか？
+毎日 使いますか？|どこで 使いますか？|高いですか？
+持って いますか？|外で 使いますか？|高いですか？
+乗ったことが ありますか？|どこで 乗りますか？|よく 乗りますか？
+乗ったことが ありますか？|何時間 乗りますか？|どこへ 行きますか？
+乗ったことが ありますか？|どこで 乗りますか？|よく 乗りますか？`.split('\n').map(line=>line.split('|'));
+function questionsForWord(w){
+ const pairId=selectedPairId;
+ const pair=Number.isInteger(pairId)?pairs[pairId-1]:null;
+ if(pair && pair.words.includes(w)) return pairQuestions[pairId-1];
+ const fallback=pairs.find(p=>p.words.includes(w));
+ return pairQuestions[(fallback?.id??1)-1];
+}
+function exampleButtons(){return `<div class="example-buttons">${[1,2,3].map(i=>`<button type="button" class="example-button" data-example="${i-1}">質問<br>例${i}</button>`).join('')}</div>`}
+function exampleDialog(){return `<dialog class="example-dialog" id="exampleDialog"><div class="example-modal"><button type="button" class="example-close" id="exampleClose" aria-label="閉じる">×</button><div class="example-title" id="exampleTitle">例1</div><div class="example-question" id="exampleQuestion"></div></div></dialog>`}
+function bindExamples(){document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{if(!word)return;const i=Number(b.dataset.example);$('exampleTitle').textContent='例'+(i+1);$('exampleQuestion').textContent=questionsForWord(word)[i];$('exampleDialog').showModal()});bind('exampleClose',()=>$('exampleDialog').close());const d=$('exampleDialog');if(d)d.onclick=e=>{if(e.target===d)d.close()}}
+const recommended=new Set([10,14,16,19,27,30,31,37,42,50,55,64,66,71,80,83,86,90,92,96,97,98].map(id=>originalIds.indexOf(id)+1));
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCaLCM4TXURROKyDKD_Mga8ZnWr1-Wk9Wg",
+  authDomain: "database-s-9e4b3.firebaseapp.com",
+  databaseURL: "https://database-s-9e4b3-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "database-s-9e4b3",
+  storageBucket: "database-s-9e4b3.firebasestorage.app",
+  messagingSenderId: "13648984683",
+  appId: "1:13648984683:web:c782d2963c253df69b8f2e",
+  measurementId: "G-FV2NMNQW4C"
+};
+const $=id=>document.getElementById(id), app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=(store,key,def)=>{try{return JSON.parse(store.getItem(key))??def}catch{return def}};
+const write=(store,key,val)=>{try{store.setItem(key,JSON.stringify(val))}catch{}};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const shuffled=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let chinese=read(localStorage,'wwOnlineChinese',true), cache=read(localStorage,'wwOnlineLogin',{}), identity=read(localStorage,'wwOnlineIdentity',null)||read(sessionStorage,'wwOnlineIdentity',null);
+let sdk=null,db=null,userId=null,privateKey=null,pubKey=null,roomRef=null,roomKey=null,room=null,roomUnsub=null,presence=null,connected=false,offset=0,busy=false,err='',selected=null,openWord=false,word='',wordToken='',lastMarker='',joining=false,pendingJoin=false;
+let wordHideTimer=null,revealPending=false,selectedPairId=null;
+function stopWordHide(){if(wordHideTimer!==null){clearTimeout(wordHideTimer);wordHideTimer=null}}
+function hideWordAfterDelay(token,viewer){stopWordHide();wordHideTimer=setTimeout(()=>{wordHideTimer=null;if(room?.round?.id===token&&userId===viewer&&openWord){openWord=false;render()}},2000)}
+let ticker=null,bootError='',bootPromise=null,activeSession=0,presenceToken=null;
+let demo=false;const demoIds=['demo-a','demo-b','demo-c'];
+const now=()=>Date.now()+(demo?0:offset);
+const uid=()=>demo?'trial-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2):crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+const base64=arr=>btoa(String.fromCharCode(...new Uint8Array(arr))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unbase64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+const keyFor=s=>base64(new TextEncoder().encode(s.trim().normalize('NFKC').toLowerCase()));
+const cn=text=>'<div class="cn">'+text+'</div>';
+const setCN=()=>{document.body.classList.toggle('hide-cn',!chinese);if($('lang'))$('lang').textContent='中文 '+(chinese?'ON':'OFF')};
+function bind(id,fn){const el=$(id);if(el)el.onclick=fn}
+function setConn(){
+ const label=demo?'お試し':bootError?'接続エラー':!sdk?'接続準備中':connected?'オンライン':'再接続中';
+ if($('conn'))$('conn').textContent=label;if($('dot'))$('dot').className='dot '+(demo||connected?'live':'off');
+ $('firebase-pending').hidden=demo||connected;
+ const name=!!String($('name')?.value??cache.name??'').trim();
+ if($('createButton'))$('createButton').disabled=joining||!name;
+ if($('showJoin'))$('showJoin').disabled=joining||!name;
+}
+function awaitFirebase(){
+ if(sdk&&connected)return Promise.resolve();
+ if(bootError)return Promise.reject(Error(bootError));
+ return new Promise((resolve,reject)=>{
+  const began=Date.now();const interval=setInterval(()=>{
+   if(sdk&&connected){clearInterval(interval);resolve()}
+   else if(bootError||Date.now()-began>30000){clearInterval(interval);reject(Error(bootError||'Firebaseに接続できません。通信状態を確認してください。'))}
+  },150);
+ });
+}
+function html(s){document.body.classList.toggle('home-screen',s.includes('class="login"'));app.innerHTML=s;setConn()}
+function error(e){let msg=e?.message||String(e);if(/permission.denied|PERMISSION_DENIED|permission_denied/i.test(msg))msg='Firebaseのデータベース規則により接続が拒否されました。管理者にアクセス権を確認してください。';err=msg;const el=$('error');if(el)el.textContent=err;else render()}
+function clearError(){err='';if($('error'))$('error').textContent=''}
+// 一台のスマホを順番に渡すオフライン版。オンラインの部屋や通信は使用しない。
+// オフライン画面の日本語UI用ふりがな（入力された名前には付けない）
+const offlineUiReadings={'本当':'ほんとう','覚':'おぼ','話':'はな','終':'お','選':'えら','多数派':'たすうは','勝':'か','逆転':'ぎゃくてん','正解':'せいかい','答':'こた','名前':'なまえ','始':'はじ','一回':'いっかい','質問':'しつもん','例':'れい'};
+function offlineRuby(str){return str.replace(/本当|多数派|逆転|正解|質問|名前|一回|覚|話|終|選|勝|答|始|例/g,k=>`<ruby>${k}<rt>${offlineUiReadings[k]}</rt></ruby>`)}
+let offlineGame=null,offlineTick=null;
+function renderOffline(){
+ clearInterval(offlineTick);offlineTick=null;
+ if(!offlineGame)return renderLogin();
+ const g=offlineGame;
+ const offlineMin=Math.min(g.names.length,6);
+ if(g.stage==='setup')g.minutes=Math.max(offlineMin,Math.min(6,g.minutes));
+ const back='<button id="offlineExit" class="offline-back" type="button" aria-label="戻る" title="戻る">‹</button>';
+ let inner='';
+ if(g.stage==='setup'){
+  inner=`<div class="offline-name-list">${g.names.map((name,i)=>`<input data-offname="${i}" maxlength="24" placeholder="${i+1}人目の名前" aria-label="${i+1}人目の名前" value="${esc(name)}" ${i===0?'disabled readonly title="入室時の名前"':''}>`).join('')}</div><div class="offline-name-actions"><button id="offRemoveName" class="offline-add" type="button" ${g.names.length<=4?'disabled':''} style="${g.names.length<=4?'display:none':''}" aria-label="プレイヤーを減らす">−</button><button id="offAddName" class="offline-add" type="button" ${g.names.length>=12?'disabled':''} aria-label="プレイヤーを増やす">＋</button></div></div><div class="offline-card offline-settings"><div class="time-controls offline-time-controls"><button id="offTimeMinus" class="time-toggle time-square" ${g.minutes<=offlineMin?'disabled':''} aria-label="1分減らす">−</button><strong class="time-total">${g.minutes}分</strong><button id="offTimePlus" class="time-toggle time-square" ${g.minutes>=6?'disabled':''} aria-label="1分増やす">＋</button></div><button id="offStart" class="primary gold" ${g.names.some(n=>!n.trim())?'disabled':''}>${offlineRuby('始める')}</button>`;
+ }else if(g.stage==='pass'){
+  inner=`<h2>${esc(g.names[g.index])}さん ですか。</h2><div class="offline-confirm-actions"><button id="offReveal" class="primary gold">はい</button><button id="offNotMe" class="secondary">いいえ</button></div>`;
+ }else if(g.stage==='reveal'){
+  const w=g.index===g.wolf?g.minor:g.major;
+  inner=`<div class="secret offline-secret"><h1 class="word">${withFurigana(w)}</h1><div class="word-cn">${esc(translated(w))}</div></div><button id="offNext" class="primary gold">${offlineRuby('覚えました')}</button><dialog id="offMemConfirm" class="modal offline-small-popup"><div class="modal-inner center"><h2>${offlineRuby('本当に覚えましたか。')}</h2><div class="actions"><button id="offMemYes" class="primary gold">はい</button><button id="offMemNo" class="secondary">いいえ</button></div></div></dialog>`;
+ }else if(g.stage==='talk'){
+  inner=`<h2>${offlineRuby('話しましょう！')}</h2><div class="offline-timer" id="offlineClock"></div></div>${exampleButtons()}${exampleDialog()}<button class="early-end-btn" id="offVoteStart"><span>${offlineRuby('もう おわる')}</span><small>如果狼早早放弃了，就点击这里提前结束吧！</small></button><dialog id="offlineEarlyConfirm" class="modal"><div class="modal-inner center"><h2>${offlineRuby('もう終わりますか？')}</h2><div class="actions"><button class="primary gold" id="offlineEarlyYes">はい</button><button class="secondary" id="offlineEarlyNo">いいえ</button></div></div></dialog>`;
+ }else if(g.stage==='timeup'){
+  inner=`<div class="timer time-up">TIME UP!</div><p>大家一起指向你认为是狼的人。</p></div><div class="offline-card offline-vote-card"><h2>谁被选为狼了？</h2><div class="offline-list">${g.names.map((name,i)=>`<button class="secondary" data-offvote="${i}">${esc(name)}</button>`).join('')}</div><dialog id="offVoteConfirm" class="modal offline-small-popup"><div class="modal-inner center"><h2 id="offVoteConfirmName"></h2><div class="actions"><button id="offVoteYes" class="primary gold">はい</button><button id="offVoteNo" class="secondary">いいえ</button></div></div></dialog>`;
+ }else if(g.stage==='vote'){
+  inner=`<h2>谁被选为狼了？</h2><div class="offline-list">${Array.from({length:g.count},(_,i)=>`<button class="secondary" data-offvote="${i}" >${esc(g.names[i])}</button>`).join('')}</div><dialog id="offVoteConfirm" class="modal offline-small-popup"><div class="modal-inner center"><h2 id="offVoteConfirmName"></h2><div class="actions"><button id="offVoteYes" class="primary gold">はい</button><button id="offVoteNo" class="secondary">いいえ</button></div></div></dialog>`;
+ }else if(g.stage==='reverse'){
+  inner=`<div class="stage center simple-result"><div class="card reverse-card"><div class="reverse-emoji">🐺</div><h1>${offlineRuby('逆転チャンス！')}</h1><p class="reverse-cn-note" lang="zh-CN">如果🐺在这里答对，就能逆转获胜！</p><div class="reverse-choices"><button id="offReverseKnow" class="primary gold">わかりました</button><button id="offReverseDontKnow" class="secondary">わかりません</button></div></div></div>`;
+ }else if(g.stage==='reverseJudge'){
+  inner=`<div class="stage center simple-result"><div class="card reverse-card"><div class="reverse-emoji">🐺</div><h1>${offlineRuby('逆転チャンス！')}</h1><p class="reverse-cn-note" lang="zh-CN">如果🐺在这里答对，就能逆转获胜！</p><h2 class="reverse-question">答えは何ですか？ <span style="font-size:.48em;font-weight:500;white-space:nowrap">（请口头说出答案）</span></h2><h2 class="reverse-question">正解ですか？</h2><div class="reverse-choices"><button id="offReverseYes" class="primary gold">はい</button><button id="offReverseNo" class="secondary">いいえ</button></div></div></div>`;
+ }else if(g.stage==='result'){
+  const caught=g.votes[0]===g.wolf;
+  const majorWin=caught&&!g.reverseWon;
+  // 通常版と同じ勝敗パネル。オフライン版には投票者一覧を表示しない。
+  inner=`<div class="stage simple-result offline-result"><div class="win-popup ${majorWin?'':'wolf-win'}"><div class="win-title">${offlineRuby(majorWin?'多数派の勝ち':'🐺の勝ち')}</div></div><div class="card offline-result-detail"><div class="offline-major-label">${offlineRuby("多数派")}　お題</div><div class="revealed"><div class="word">${withFurigana(g.major)}</div><div class="word-cn">${esc(translated(g.major))}</div></div><div class="offline-major-label">🐺　お題</div><div class="revealed"><div class="word">${withFurigana(g.minor)}</div><div class="word-cn">${esc(translated(g.minor))}</div></div></div><button id="offAgain" class="primary gold">${offlineRuby('もう一回')}</button></div>`;
+ }
+ if(g.stage==='result')html(`<div class="offline-layout">${inner}</div>`);
+ else html(`<div class="offline-layout"><div class="offline-card">${g.stage==='setup'?back:''}${inner}${g.stage==='talk'?'':'</div>'}</div>`);
+ bind('offlineExit',()=>{offlineGame=null;clearInterval(offlineTick);renderLogin()});
+ document.querySelectorAll('[data-offname]').forEach(input=>input.addEventListener('input',()=>{g.names[Number(input.dataset.offname)]=input.value;const start=$('offStart');if(start)start.disabled=g.names.some(n=>!n.trim())}));
+ bind('offAddName',()=>{if(g.names.length<12){g.names.push('');g.minutes=Math.max(Math.min(g.names.length,6),g.minutes);renderOffline();const inputs=document.querySelectorAll('[data-offname]');inputs[inputs.length-1]?.focus()}});
+ bind('offRemoveName',()=>{if(g.names.length>4){g.names.pop();g.minutes=Math.max(Math.min(g.names.length,6),Math.min(6,g.minutes));renderOffline()}});
+ bind('offTimeMinus',()=>{g.minutes=Math.max(Math.min(g.names.length,6),g.minutes-1);renderOffline()});bind('offTimePlus',()=>{g.minutes=Math.min(6,g.minutes+1);renderOffline()});
+ bind('offStart',()=>{if(g.names.some(n=>!n.trim()))return;g.count=g.names.length;const pair=pairs[Math.floor(Math.random()*pairs.length)];const swap=Math.random()<.5;g.pairId=pair.id;g.major=pair.words[swap?1:0];g.minor=pair.words[swap?0:1];g.wolf=Math.floor(Math.random()*g.count);g.index=0;g.stage='pass';g.votes=[];renderOffline()});
+ bind('offReveal',()=>{g.stage='reveal';renderOffline()});
+ bind('offNotMe',()=>{});
+ bind('offNext',()=>{$('offMemConfirm')?.showModal()});
+ bind('offMemNo',()=>{$('offMemConfirm')?.close()});
+ bind('offMemYes',()=>{if(g.index<g.count-1){g.index++;g.stage='pass'}else{g.stage='talk';g.deadline=Date.now()+g.minutes*60000}renderOffline()});
+ 
+ if(g.stage==='talk'){
+  document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{
+   const i=Number(b.dataset.example);
+   const q=pairQuestions[(g.pairId||1)-1]?.[i];
+   if(!q)return;
+   $('exampleTitle').innerHTML=offlineRuby('例')+(i+1);
+   $('exampleQuestion').innerHTML=withFurigana(q);
+   $('exampleDialog').showModal();
+  });
+  bind('exampleClose',()=>$('exampleDialog')?.close());
+  const dialog=$('exampleDialog');if(dialog)dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+ }
+ bind('offVoteStart',()=>{$('offlineEarlyConfirm')?.showModal()});
+ bind('offlineEarlyNo',()=>{$('offlineEarlyConfirm')?.close()});
+ bind('offlineEarlyYes',()=>{g.index=0;g.stage='timeup';renderOffline()});
+ let pendingOfflineVote=null;
+ document.querySelectorAll('[data-offvote]').forEach(b=>b.onclick=()=>{pendingOfflineVote=Number(b.dataset.offvote);$('offVoteConfirmName').innerHTML=esc(g.names[pendingOfflineVote])+'さんが '+offlineRuby('選ばれましたか。');$('offVoteConfirm')?.showModal()});
+ bind('offVoteNo',()=>{$('offVoteConfirm')?.close();pendingOfflineVote=null});
+ bind('offVoteYes',()=>{if(pendingOfflineVote===null)return;g.votes=[pendingOfflineVote];g.reverseWon=false;g.stage=pendingOfflineVote===g.wolf?'reverse':'result';renderOffline()});
+ bind('offReverseKnow',()=>{g.stage='reverseJudge';renderOffline()});
+ bind('offReverseDontKnow',()=>{g.reverseWon=false;g.stage='result';renderOffline()});
+ bind('offReverseYes',()=>{g.reverseWon=true;g.stage='result';renderOffline()});
+ bind('offReverseNo',()=>{g.reverseWon=false;g.stage='result';renderOffline()});
+ bind('offAgain',()=>{g.stage='setup';renderOffline()});
+ if(g.stage==='talk'){
+  const tick=()=>{const el=$('offlineClock');if(!el)return;const v=Math.max(0,Math.ceil((g.deadline-Date.now())/1000));el.textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');if(v===0){clearInterval(offlineTick);offlineTick=null;g.index=0;g.stage='timeup';renderOffline()}};
+  tick();if(g.stage==='talk')offlineTick=setInterval(tick,250);
+ }
+}
+function renderLogin(){
+ const hasName=!!String(cache.name||'').trim();
+ html(`<div class="login"><div class="card home-menu"><div class="home-scene" aria-hidden="true"><svg class="home-art" viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="440" height="220" fill="#f4eaf8"/><path d="M0 203 Q220 189 440 203 V220 H0Z" fill="#e7d8ef"/><g transform="translate(58 0)"><rect x="-32" y="65" width="64" height="40" rx="19" fill="#ffffff"/><path d="M-7 103 L0 116 L7 103 Z" fill="#ffffff"/><text x="0" y="94" text-anchor="middle" font-size="25" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🍎</text><path d="M-33 220V203Q-33 184 0 184Q33 184 33 203V220Z" fill="#edb0cd"/><g transform="rotate(-9 -18 124)"><ellipse cx="-18" cy="121" rx="11" ry="36" fill="#fff9f5"/><ellipse cx="-18" cy="121" rx="5.2" ry="26" fill="#ed9eb4"/></g><g transform="rotate(9 18 124)"><ellipse cx="18" cy="121" rx="11" ry="36" fill="#fff9f5"/><ellipse cx="18" cy="121" rx="5.2" ry="26" fill="#ed9eb4"/></g><circle cx="0" cy="162" r="36" fill="#fff9f5"/><path d="M-21 162Q-16 157 -11 162M11 162Q16 157 21 162" stroke="#5d5265" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="-25" cy="175" r="5" fill="#f7b4c7" opacity=".8"/><circle cx="25" cy="175" r="5" fill="#f7b4c7" opacity=".8"/><path d="M-4 174Q0 171 4 174L0 178Z" fill="#5d5265"/><path d="M-9 183Q0 192 9 183" fill="none" stroke="#5d5265" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(166 0)"><rect x="-32" y="65" width="64" height="40" rx="19" fill="#ffffff"/><path d="M-7 103 L0 116 L7 103 Z" fill="#ffffff"/><text x="0" y="94" text-anchor="middle" font-size="25" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🍎</text><path d="M-33 220V203Q-33 184 0 184Q33 184 33 203V220Z" fill="#93cdb9"/><path d="M-33 149L-31 112Q-30 108 -26 112L-7 137Z" fill="#f4b87b"/><path d="M-27 133L-27 120L-17 135Z" fill="#ed9eb4"/><path d="M33 149L31 112Q30 108 26 112L7 137Z" fill="#f4b87b"/><path d="M27 133L27 120L17 135Z" fill="#ed9eb4"/><circle cx="0" cy="162" r="36" fill="#f4b87b"/><path d="M-21 162Q-16 157 -11 162M11 162Q16 157 21 162" stroke="#5d5265" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="-25" cy="175" r="5" fill="#f7b4c7" opacity=".8"/><circle cx="25" cy="175" r="5" fill="#f7b4c7" opacity=".8"/><path d="M-4 174Q0 171 4 174L0 178Z" fill="#5d5265"/><path d="M-9 183Q0 192 9 183" fill="none" stroke="#5d5265" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(274 -7)"><rect x="-32" y="65" width="64" height="40" rx="19" fill="#ffd5d9"/><path d="M-7 103 L0 116 L7 103 Z" fill="#ffd5d9"/><text x="0" y="94" text-anchor="middle" font-size="25" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🍅</text><path d="M-33 220V203Q-33 184 0 184Q33 184 33 203V220Z" fill="#8174aa" transform="translate(0 7)"/><path d="M-33 149L-31 112Q-30 108 -26 112L-7 137Z" fill="#888099"/><path d="M-27 133L-27 120L-17 135Z" fill="#d6a5bc"/><path d="M33 149L31 112Q30 108 26 112L7 137Z" fill="#888099"/><path d="M27 133L27 120L17 135Z" fill="#d6a5bc"/><circle cx="0" cy="162" r="36" fill="#888099"/><ellipse cx="0" cy="181" rx="21" ry="14" fill="#d8cedb"/><path d="M-24 153L-10 159M24 153L10 159" stroke="#342d43" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="-16" cy="165" r="2.8" fill="#342d43"/><circle cx="16" cy="165" r="2.8" fill="#342d43"/><path d="M-4 176Q0 173 4 176L0 180Z" fill="#342d43"/><path d="M-12 187 Q0 194 13 184" stroke="#493548" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M6 188 L11 186 L9 194 Z" fill="#fffdf8"/></g><g transform="translate(382 0)"><rect x="-32" y="65" width="64" height="40" rx="19" fill="#ffffff"/><path d="M-7 103 L0 116 L7 103 Z" fill="#ffffff"/><text x="0" y="94" text-anchor="middle" font-size="25" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🍎</text><path d="M-33 220V203Q-33 184 0 184Q33 184 33 203V220Z" fill="#a9bcec"/><path d="M-33 149L-31 112Q-30 108 -26 112L-7 137Z" fill="#f4d38f"/><path d="M-27 133L-27 120L-17 135Z" fill="#ed9eb4"/><path d="M33 149L31 112Q30 108 26 112L7 137Z" fill="#f4d38f"/><path d="M27 133L27 120L17 135Z" fill="#ed9eb4"/><circle cx="0" cy="162" r="36" fill="#f4d38f"/><path d="M-21 162Q-16 157 -11 162M11 162Q16 157 21 162" stroke="#5d5265" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="-25" cy="175" r="5" fill="#f7b4c7" opacity=".8"/><circle cx="25" cy="175" r="5" fill="#f7b4c7" opacity=".8"/><path d="M-4 174Q0 171 4 174L0 178Z" fill="#5d5265"/><path d="M-9 183Q0 192 9 183" fill="none" stroke="#5d5265" stroke-width="2" stroke-linecap="round"/></g></svg></div><div class="field" style="margin-top:0"><input id="name" maxlength="24" autocomplete="nickname" placeholder="名前" aria-label="名前" value="${esc(cache.name||'')}"></div><button id="createButton" class="primary gold" style="margin-top:20px" ${joining||!hasName?'disabled':''}>${joining?'接続中…':'部屋をつくる'}</button><button id="showJoin" class="secondary" style="margin-top:10px" ${joining||!hasName?'disabled':''}>参加する</button><div class="offline-entry-row"><button id="openOffline" class="offline-entry" type="button" ${joining||!hasName?'disabled':''}><span class="offline-cn-only">线下传递手机<br>一起玩</span></button></div><p id="error" class="error">${esc(err||bootError)}</p></div></div>`);
+ const nameInput=$('name');
+ nameInput.addEventListener('input',()=>{cache.name=nameInput.value;write(localStorage,'wwOnlineLogin',cache);const ok=!!nameInput.value.trim();$('createButton').disabled=joining||!ok;$('showJoin').disabled=joining||!ok;$('openOffline').disabled=joining||!ok});
+
+ bind('openOffline',()=>{if(!$('name').value.trim()||joining)return;offlineGame={stage:'setup',count:4,names:[$('name').value.trim(),'','',''],minutes:4};renderOffline()});
+ bind('showJoin',()=>{if(!$('name').value.trim())return;const dialog=document.createElement('dialog');dialog.className='modal join-popup';dialog.innerHTML=`<div class="modal-inner"><input id="joinCode" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="5桁のルーム番号" aria-label="ルーム番号"><button id="joinConfirm" class="primary gold" style="margin-top:14px" disabled>参加する</button><p id="joinError" class="error" aria-live="polite"></p></div>`;document.body.append(dialog);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>dialog.remove());dialog.showModal();const code=dialog.querySelector('#joinCode'),confirm=dialog.querySelector('#joinConfirm');code.addEventListener('input',()=>{code.value=code.value.replace(/\D/g,'').slice(0,5);confirm.disabled=!/^[0-9]{5}$/.test(code.value)});confirm.addEventListener('click',async()=>{if(!/^[0-9]{5}$/.test(code.value))return;confirm.disabled=true;const label=code.value;const name=$('name')?.value||cache.name;dialog.close();await join(name,label,'join')});code.focus()});
+ bind('createButton',async()=>{const name=$('name').value.trim();if(!name){$('name').focus();return}if(joining)return;const button=$('createButton');button.disabled=true;try{await awaitFirebase();let code;for(let i=0;i<20;i++){code=String(Math.floor(10000+Math.random()*90000));const snapshot=await sdk.get(sdk.ref(db,'wordwolfOnlineV1/'+keyFor(code)));if(!snapshot.exists())break;code=null}if(!code)throw Error('部屋番号を発行できませんでした。');await join(name,code,'create')}catch(e){error(e)}finally{if($('createButton'))$('createButton').disabled=false}});
+}
+
+async function setupIdentity(){
+ if(!crypto?.subtle)throw Error('このブラウザでは安全な通信機能が使えません。HTTPSまたはダウンロードしたHTMLをChrome等で開いてください。');
+ if(identity){try{privateKey=await crypto.subtle.importKey('jwk',identity.private,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);pubKey=identity.public;write(localStorage,'wwOnlineIdentity',identity);return}catch{}}
+ const keypair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+ const priv=await crypto.subtle.exportKey('jwk',keypair.privateKey);pubKey=await crypto.subtle.exportKey('jwk',keypair.publicKey);privateKey=keypair.privateKey;
+ identity={id:uid(),private:priv,public:pubKey};write(localStorage,'wwOnlineIdentity',identity);
+}
+async function encrypt(jwk,value){if(demo)return {trial:value};const k=await crypto.subtle.importKey('jwk',jwk,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);return base64(await crypto.subtle.encrypt({name:'RSA-OAEP'},k,new TextEncoder().encode(JSON.stringify(value))))}
+async function decrypt(ct){if(demo)return ct.trial;return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'RSA-OAEP'},privateKey,unbase64(ct))))}
+async function encryptLarge(jwk,value){if(demo)return {trial:value};const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);const raw=await crypto.subtle.exportKey('raw',k);const iv=crypto.getRandomValues(new Uint8Array(12));const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(value)));return {key:await encrypt(jwk,base64(raw)),iv:base64(iv),data:base64(data)}}
+async function decryptLarge(obj){if(demo)return obj.trial;const key=await crypto.subtle.importKey('raw',unbase64(await decrypt(obj.key)),{name:'AES-GCM'},false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unbase64(obj.iv)},key,unbase64(obj.data))))}
+async function boot(){try{
+ await setupIdentity();
+ const version='10.14.1',base='https://www.gstatic.com/firebasejs/'+version+'/';
+ const imports=Promise.all([import(base+'firebase-app.js'),import(base+'firebase-database.js'),import(base+'firebase-auth.js')]);
+ const [a,d,auth]=await Promise.race([imports,new Promise((_,reject)=>setTimeout(()=>reject(Error('Firebase SDKを読み込めません。インターネット接続を確認してください。')),18000))]);
+ const firebaseApp=a.initializeApp(firebaseConfig);db=d.getDatabase(firebaseApp);sdk=d;
+ // Existing databases may use anonymous auth or their own rules. No rules are changed.
+ try{const au=auth.getAuth(firebaseApp);await Promise.race([auth.signInAnonymously(au),new Promise((_,reject)=>setTimeout(()=>reject(Error('auth unavailable')),6000))]);}catch{}
+ d.onValue(d.ref(db,'.info/serverTimeOffset'),s=>{offset=Number(s.val())||0});
+ d.onValue(d.ref(db,'.info/connected'),s=>{connected=s.val()===true;setConn();if(connected&&roomRef&&!demo)registerPresence().catch(error)});
+ setConn();
+ }catch(e){bootError=e.message;if(!demo)error(e);setConn()}}
+const roster=r=>Object.entries(r?.players||{}).map(([id,p])=>({...p,id,online:!!r?.presence?.[id]?.online})).sort((a,b)=>(a.joined||0)-(b.joined||0)||a.id.localeCompare(b.id));
+const host=()=>room?.host===userId;
+const originalHost=()=> (room?.originalHost||room?.host)===userId;
+const activePlayers=r=>roster(r).filter(p=>p.online);
+const participants=r=>Object.entries(r?.round?.members||{}).sort((a,b)=>a[1].order-b[1].order).map(([id,p])=>({id,...p,online:!!r.presence?.[id]?.online}));
+const current=()=>participants(room).find(p=>p.id===userId);
+const wolfMax=n=>Math.max(1,Math.floor((n-1)/2));
+const catPool=cat=>pairs.filter(p=>cat==='all'||(cat==='recommended'?recommended.has(p.id):p.cat===Number(cat)));
+const settingsDefault={wolves:1,minutes:3,cat:'all'};
+function createRoom(name){return {label:name,host:userId,originalHost:userId,stage:'lobby',settings:{...settingsDefault},created:now(),players:{},roundNo:0}}
+function enterDemo(){
+ if(joining||busy||roomRef)return;
+ demo=true;userId=demoIds[0];roomRef={trial:true};roomKey=null;room=createRoom('お試しルーム');room.presence={};
+ demoIds.forEach((id,i)=>{room.players[id]={name:['A','B','C'][i],pub:{n:id,e:'trial'},joined:i+1};room.presence[id]={online:true}});
+ activeSession++;resetTransient();render();
+}
+function switchDemo(id){if(!demo||busy||!demoIds.includes(id)||userId===id)return;userId=id;resetTransient();render()}
+function demoTabs(){return '<div class="demo-tabs" role="group" aria-label="プレイヤー画面を切り替える">'+demoIds.map((id,i)=>{
+ const done=room.stage==='deal'?room.round?.ready?.[id]:room.stage==='vote'?room.round?.votes?.[id]:false;
+ return `<button class="demo-tab" data-demo="${id}" aria-pressed="${userId===id}" ${busy?'disabled':''}>${['A','B','C'][i]}</button>`;
+ }).join('')+'</div>'}
+async function tx(fn){if(demo){const result=fn(JSON.parse(JSON.stringify(room)));if(result===undefined)return {committed:false,snapshot:{val:()=>room}};room=result;return {committed:true,snapshot:{val:()=>room}}}if(!roomRef)throw Error('ルームに入室していません。');const r=roomRef;const res=await sdk.runTransaction(r,fn,{applyLocally:false});return res}
+async function action(fn){if(busy||!roomRef)return;clearError();busy=true;render();try{await fn()}catch(e){error(e)}finally{busy=false;render()}}
+function resetTransient(){stopWordHide();selected=null;openWord=false;word='';wordToken='';selectedPairId=null;lastMarker='';err='';clearInterval(ticker);ticker=null}
+async function join(name,label,mode="join"){
+ name=name.trim();label=label.trim();if(!name||!label||joining)return;
+ try{await awaitFirebase()}catch(e){error(e);return}
+ joining=true;cache={name,room:label};write(localStorage,'wwOnlineLogin',cache);clearError();renderLogin();
+ const k=keyFor(label), id=identity.id;
+ userId=id;roomKey=k;const target=sdk.ref(db,'wordwolfOnlineV1/'+k);
+ try{
+  const existing=await sdk.get(target);
+  if(mode==='join'&&!existing.exists())throw Error('その部屋はありません。');
+  const res=await sdk.runTransaction(target,r=>{
+   if(!r){if(mode!=='create')return;r=createRoom(label)}else if(mode==='create')return;
+   const old=r.players?.[id];
+   // Rejoining with the saved device identity preserves the member ID, private card and vote.
+   // New arrivals during a round join as spectators in the lobby.
+   // They are not added to round.members, cards, or votes.
+   if(!old&&r.stage!=='lobby'&&Object.keys(r.players||{}).length>=40)return;
+   if(old&&r.stage!=='lobby'&&(old.pub?.n!==pubKey.n||old.pub?.e!==pubKey.e))return;
+   if(!old&&Object.keys(r.players||{}).length>=40&&r.stage==='lobby'){for(const p of roster(r)){if(!p.online){delete r.players[p.id];if(r.presence)delete r.presence[p.id];if(Object.keys(r.players).length<40)break}}}if(!old&&Object.keys(r.players||{}).length>=40)return;
+   if(!r.players)r.players={};
+   r.players[id]={name:old&&r.stage!=='lobby'?old.name:name,pub:pubKey,joined:old?.joined||now()};r.presence=r.presence||{};r.presence[id]={online:true};
+   const h=r.players[r.host];if(r.stage==='lobby'&&(!h||(!r.presence?.[r.host]?.online&&activePlayers(r).length===1)))r.host=id;
+   return r;
+  },{applyLocally:false});
+  if(!res.committed)throw Error(mode==='join'?'部屋がありません。またはゲーム中・満員です。':'部屋を作れませんでした。もう一度お試しください。');
+  roomRef=target;room=res.snapshot.val();activeSession++;resetTransient();render();
+  roomUnsub=sdk.onValue(target,s=>{if(roomRef!==target)return;const r=s.val();if(!r?.players?.[userId]){disconnectLocal('ルームから退出しました。');return}room=r;syncMarker();render()},e=>error(e));
+  await registerPresence();
+ }catch(e){if(roomRef===target){disconnectLocal('');}roomRef=null;room=null;error(e)}finally{joining=false;if(!roomRef)renderLogin();else render()}
+}
+async function registerPresence(){
+ if(demo||!roomRef||!connected)return;
+ const ref=roomRef,id=userId,session=activeSession,token=uid();presenceToken=token;
+ const p=sdk.ref(db,'wordwolfOnlineV1/'+roomKey+'/presence/'+id);
+ const disconnect=sdk.onDisconnect(p);
+ // Mark only connection metadata, preserving membership and the round.
+ await disconnect.update({online:false,lastSeen:sdk.serverTimestamp()});
+ if(roomRef!==ref||activeSession!==session||presenceToken!==token){await disconnect.cancel().catch(()=>{});return}
+ presence=disconnect;
+ if(!room?.players?.[id])return;
+ await sdk.update(p,{online:true,lastSeen:sdk.serverTimestamp()});
+}
+function disconnectLocal(message){demo=false;activeSession++;presenceToken=null;roomUnsub?.();roomUnsub=null;roomRef=null;roomKey=null;room=null;presence=null;busy=false;resetTransient();err=message;renderLogin()}
+async function leaveRoom(){if(!roomRef||busy)return;if(!confirm('ルームから退出しますか？'))return;if(demo){disconnectLocal('');return}
+ busy=true;try{if(presence)await presence.cancel();await tx(r=>{if(!r?.players?.[userId])return;delete r.players[userId];if(r.presence)delete r.presence[userId];
+ const remain=roster(r);if(!remain.length)return null;
+ if(r.host===userId){r.host=(remain.find(p=>p.online)||remain[0]).id;r.stage='lobby';delete r.round;}
+ else if(r.stage!=='lobby'&&r.stage!=='result'){r.stage='lobby';delete r.round;}
+ return r});disconnectLocal('')}catch(e){busy=false;error(e);if(connected)registerPresence().catch(error)}}
+function syncMarker(){const marker=room?.round?.id||'';if(marker!==lastMarker){stopWordHide();lastMarker=marker;selected=null;openWord=false;word='';wordToken='';selectedPairId=null}
+ const voteMarker=marker+':'+(room?.round?.voteNo||0);if(window._stageMarker!==room?.stage){window._stageMarker=room?.stage;stopWordHide();openWord=false}if(window._voteMarker!==voteMarker){window._voteMarker=voteMarker;selected=null}}
+function roomHeader(){return demo?demoTabs():'';}
+function common(){document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>switchDemo(b.dataset.demo));bind('copyRoom',async()=>{try{await navigator.clipboard.writeText(room.label);$('copyRoom').textContent='コピーしました'}catch{prompt('ルーム名をコピー',room.label)}});bind('takeHost',()=>{if(!confirm('ホストを引き継ぎ、待機室に戻りますか？'))return;action(()=>tx(r=>{if(!r?.players?.[userId]||r.presence?.[r.host]?.online)return;r.host=userId;r.stage='lobby';delete r.round;return r}))})}
+function members(list,{ready={},voted={},remove=false}={}){return `<div class="memberlist">${list.map(p=>`<div class="member"><div class="avatar" title="${esc(p.name)}">${esc(Array.from(p.name||'?').slice(0,3).join(''))}</div><div class="membername"><strong>${esc(p.name)}</strong></div>${ready[p.id]||voted[p.id]?'<span class="tag ok">✓</span>':!p.online?'<span class="tag off">離席</span>':''}${remove&&p.id!==userId?`<button class="kick" data-kick="${esc(p.id)}" aria-label="退出させる">×</button>`:''}</div>`).join('')}</div>`}
+
+function render(){if(room?.stage!=='result'){document.querySelectorAll('.ww-confetti').forEach(e=>e.remove());window._wwCelebrated=null;}clearInterval(ticker);ticker=null;if(!roomRef||!room){renderLogin();return}syncMarker();
+ if(room.stage!=='lobby'&&!room.round?.members?.[userId]){renderSpectatorLobby();common();return}
+ if(room.stage==='result'&&room.round?.returned?.[userId]){renderReturnedLobby();common();return}
+ switch(room.stage){case'lobby':renderLobby();break;case'deal':renderDeal();break;case'talk':renderTalk();break;case'vote':renderVote();break;case'reverse':renderReverse();break;case'result':renderResult();break;default:renderLobby()}
+ common();if($('error'))$('error').textContent=err;if(busy)document.querySelectorAll('[data-action]').forEach(b=>b.disabled=true)}
+function footerError(){return '<p id="error" class="error"></p>'}
+function hostAbort(){return ''}
+function bindAbort(){bind('abort',()=>{if(confirm('現在のゲームを中止しますか？'))action(()=>tx(r=>{if(r?.host!==userId)return;r.stage='lobby';delete r.round;return r}))})}
+function conversationMinutes(r){const n=activePlayers(r).length;const offset=Number.isFinite(Number(r.settings?.timeOffset))?Number(r.settings.timeOffset):(r.settings?.extraMinute?1:0);return clamp(n+offset,Math.min(n,6),6)}
+function changeMinutes(delta){action(()=>tx(r=>{if((r?.host!==userId&&!(r?.returnedReady&&roster(r).every(p=>r.returnedReady[p.id])))||r.stage!=='lobby')return;const n=activePlayers(r).length;const current=conversationMinutes(r);const next=clamp(current+delta,Math.min(n,6),6);r.settings=r.settings||{};r.settings.timeOffset=next-n;delete r.settings.extraMinute;return r}))}
+function lobbyCircles(list,remove=false,returned=null){return `<div class="lobby-circles">${list.map(p=>`<div class="lobby-person ${p.online?'':'is-offline'} ${returned&&!returned[p.id]?'not-returned':''}"><div class="avatar" title="${esc(p.name)}" aria-label="${esc(p.name)}">${esc(Array.from(p.name||'?').slice(0,3).join(''))}</div>${remove&&p.id!==userId?`<button class="kick" data-kick="${esc(p.id)}" aria-label="退出させる">×</button>`:''}</div>`).join('')}</div>`}
+function renderLobby(){const r=room,all=roster(r),n=activePlayers(r).length;const canStart=n>=3&&!busy;const allReturned=!r.returnedReady||all.every(p=>r.returnedReady[p.id]);const canControl=host()||(!!r.returnedReady&&allReturned);
+ html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2>${!demo?`<strong style="font-size:1.5rem;letter-spacing:.15em">${esc(r.label)}</strong>`:""}</div>${lobbyCircles(all,host()&&!demo,r.returnedReady||null)}${n<3?'<p class="note">あと '+(3-n)+' 人</p>':''}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls ${canControl?'':'nonhost'}"><button id="timeMinus" class="time-toggle time-square" ${canControl&&conversationMinutes(r)>Math.min(n,6)?'':'disabled'} aria-label="1分減らす">−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button id="timePlus" class="time-toggle time-square" ${canControl&&conversationMinutes(r)<6?'':'disabled'} aria-label="1分増やす">＋</button></div></div><div class="actions"><button class="primary gold" data-action id="startOnline" ${canControl&&canStart&&allReturned?'':'disabled'}>${busy&&canControl?'処理中…':'始める'}</button></div>${footerError()}</div><dialog id="startConfirm" class="modal"><div class="modal-inner center"><h2 id="startQuestion"></h2><div class="actions"><button class="primary gold" id="startYes">はい</button><button class="secondary" id="startNo">いいえ</button></div></div></dialog>`);
+ document.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{if(confirm('このプレイヤーを退出させますか？'))action(()=>tx(x=>{if(x?.host!==userId||x.stage!=='lobby')return;delete x.players[b.dataset.kick];if(x.presence)delete x.presence[b.dataset.kick];return x}))});
+ bind('timeMinus',()=>changeMinutes(-1));bind('timePlus',()=>changeMinutes(1));bind('startOnline',()=>{if(!(host()||room.returnedReady&&roster(room).every(p=>room.returnedReady[p.id]))||activePlayers(room).length<3)return;$('startQuestion').textContent=activePlayers(room).length+'人で始めますか？';$('startConfirm').showModal()});bind('startNo',()=>$('startConfirm').close());bind('startYes',()=>{$('startConfirm').close();action(startRound)});}
+function step(k,label,val,unit,min,max){return `<div class="setting"><label>${label}</label><div class="stepper"><button data-step="${k}:-1" ${host()&&!busy&&val>min?'':'disabled'}>−</button><output>${val}<small>${unit}</small></output><button data-step="${k}:1" ${host()&&!busy&&val<max?'':'disabled'}>+</button></div></div>`}
+function fingerprint(r){return JSON.stringify(activePlayers(r).map(p=>[p.id,p.pub?.n,p.pub?.e,p.name]))}
+async function startRound(){
+ const r=room;if(!(host()||r.returnedReady&&roster(r).every(p=>r.returnedReady[p.id]))||r.stage!=='lobby')return;const players=activePlayers(r);if(players.length<3)throw Error('3人以上必要です。');const s={...settingsDefault,...r.settings};const settingsHash=JSON.stringify([s.wolves,s.minutes,s.cat]);const signature=fingerprint(r);const wolves=1;
+ let available=catPool("all").filter(p=>!r.used?.[p.id]);const reset=available.length===0;if(reset)available=catPool("all");
+ const pair=shuffled(available)[0], [major,minor]=shuffled(pair.words);
+ const wolfIds=shuffled(players.map(p=>p.id)).slice(0,wolves),roundId=uid();
+ const memberMap={},cards={};
+ await Promise.all(players.map(async(p,i)=>{memberMap[p.id]={name:p.name,order:i};cards[p.id]=await encryptLarge(p.pub,{id:roundId,pairId:pair.id,word:wolfIds.includes(p.id)?minor:major})}));
+ const reveal=await encryptLarge(r.players[userId].pub,{pair:pair.id,major,minor,wolfIds,reset,cat:"all"});
+ const round={id:roundId,members:memberMap,cards,reveal,minutes:conversationMinutes(r),wolves,voteNo:1,hostPub:r.players[userId].pub};
+ const result=await tx(x=>{if((x?.host!==userId&&!(x?.returnedReady&&roster(x).every(p=>x.returnedReady[p.id])))||x.stage!=='lobby'||fingerprint(x)!==signature||JSON.stringify([x.settings?.wolves,x.settings?.minutes,x.settings?.cat])!==settingsHash)return;x.host=userId;delete x.returnedReady;x.round=round;x.roundNo=(x.roundNo||0)+1;x.stage='talk';x.round.deadline=now()+(x.round.minutes*60000);return x});
+ if(!result.committed)throw Error('参加者または設定が変わりました。もう一度開始してください。')
+}
+function stageHeading(title){return `<h1>${title}</h1>`}
+function progress(done,total,label){return `<div class="progress"><span>${label}</span><span>${done} / ${total}</span></div><div class="track"><div class="fill" style="width:${total?done/total*100:0}%"></div></div>`}
+function renderDeal(){const r=room,g=r.round,ps=participants(r),done=ps.filter(p=>g.ready?.[p.id]).length,m=current(),ready=!!g.ready?.[userId],token=g.id;
+ html(roomHeader()+`<div class="stage center"><div class="secret">${openWord&&word?`<h1 class="word">${withFurigana(word)}</h1><div class="word-cn" style="font-size:20px;color:#f3e1b9">${esc(translated(word))}</div>`:`<div class="secret-question">？</div>`}</div>${m&&!openWord?`<button class="primary gold" id="wordBtn" data-action>${ready?'もう一度 見る':'見る'}</button>`:'<div class="waiting">このラウンドには参加していません。</div>'}${host()?`<button class="primary gold" id="talkStart" data-action ${done===ps.length&&!busy?'':'disabled'}>会話スタート →</button>`:'<p class="note">開始待ち</p>'}${footerError()}</div>`);
+ bind('wordBtn',()=>{if(!openWord)revealWord(token)});bind('talkStart',()=>action(()=>tx(x=>{if(x?.host!==userId||x.stage!=='deal'||x.round.id!==token||Object.keys(x.round.ready||{}).length!==Object.keys(x.round.members).length)return;x.stage='talk';x.round.deadline=now()+(x.round.minutes*60000);return x})));bindAbort()}
+async function revealWord(token){if(busy)return;const viewingId=userId;try{if(wordToken!==token){const value=await decryptLarge(room.round.cards[viewingId]);if(value.id!==token)throw Error('お題の取得に失敗しました。');if(room?.round?.id!==token||userId!==viewingId)return;word=value.word;selectedPairId=value.pairId??null;wordToken=token}openWord=true;render();hideWordAfterDelay(token,viewingId);if(room?.stage==='deal'&&!room.round.ready?.[viewingId]){await tx(x=>{if(x?.stage!=='deal'||x.round?.id!==token||!x.round.members?.[viewingId])return;x.round.ready=x.round.ready||{};x.round.ready[viewingId]=true;return x});if(demo)render()}}catch(e){error(e)}}
+function OpenHideReady(token){openWord=false;action(()=>tx(x=>{if(x?.stage!=='deal'||x.round.id!==token||!x.round.members[userId])return;x.round.ready=x.round.ready||{};x.round.ready[userId]=true;return x}))}
+function renderTalk(){const g=room.round,token=g.id;
+html(roomHeader()+`<div class="stage center">${g.voteNo>1?'<div class="tie-notice">平票了！再聊一会儿吧！</div>':''}<div class="card"><h1 id="talkHeading">話しましょう！</h1><div class="timer" id="clock">--:--</div><div class="clockline"><i id="timefill" style="width:100%"></i></div><p class="note" id="timerstatus"></p></div><div class="secret" style="min-height:220px">${openWord&&word?`<h1 class="word" style="margin:0">${withFurigana(word)}</h1><div class="word-cn" style="font-size:20px;margin-top:14px;color:#f3e1b9">${esc(translated(word))}</div>`:'<div class="secret-question">？</div>'}${!openWord?'<button class="peek-inside" id="peek">もう一度 見る</button>':''}</div>${exampleButtons()}${originalHost()?'<button class="early-end-btn" id="earlyEnd"><span>もう おわる</span><small>如果狼早早放弃了，就点击这里提前结束吧！</small></button>':''}${footerError()}</div>${exampleDialog()}${originalHost()?'<dialog id="earlyEndConfirm" class="modal"><div class="modal-inner center"><h2>もう終わりますか？</h2><div class="actions"><button class="primary gold" id="earlyEndYes">はい</button><button class="secondary" id="earlyEndNo">いいえ</button></div></div></dialog>':''}`);
+bind('peek',()=>{if(!openWord)revealWord(token)});bindExamples();if(wordToken!==token&&!revealPending){revealPending=true;queueMicrotask(()=>revealWord(token).finally(()=>{revealPending=false}))}
+bind('earlyEnd',()=>{if(originalHost())$('earlyEndConfirm').showModal()});bind('earlyEndNo',()=>$('earlyEndConfirm').close());bind('earlyEndYes',()=>{$('earlyEndConfirm').close();if(!originalHost())return;action(()=>tx(x=>{if(x?.stage!=='talk'||(x.originalHost||x.host)!==userId||x.round?.id!==token)return;x.stage='vote';x.round.finalVotes={};return x}).then(res=>{if(demo&&res.committed)render()}))});
+function tick(){const e=$('clock');if(!e)return;const remain=Math.max(0,g.deadline-now()),sec=Math.ceil(remain/1000);e.textContent=sec===0?'TIME UP!':String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');e.classList.toggle('time-up',sec===0);const heading=$('talkHeading');if(heading)heading.style.display=sec===0?'none':'';e.classList.toggle('urgent',sec<=30);$('timefill').style.width=clamp(remain/(g.minutes*60000)*100,0,100)+'%';$('timerstatus').textContent='';if(sec===0&&host()&&!window._wwTimeUpChanging){window._wwTimeUpChanging=true;tx(x=>{if(x?.stage!=='talk'||x.round?.id!==token||x.host!==userId||x.round.deadline>now())return;x.stage='vote';x.round.finalVotes={};return x}).then(res=>{if(demo&&res.committed)render()}).catch(error).finally(()=>{window._wwTimeUpChanging=false})}}tick();ticker=setInterval(tick,200)}
+function renderVote(){const g=room.round,ps=participants(room),voted=g.finalVotes||{},done=ps.filter(p=>voted[p.id]).length,choice=localStorage.getItem('ww-final-'+g.id+'-'+g.voteNo+'-'+userId)||'',options=ps.filter(p=>p.id!==userId);
+ const tags=options.map(p=>`<button class="talk-person ${choice===p.id?'my-choice':''}" data-final-vote="${esc(p.id)}" title="${esc(p.name)}"><span>${esc(Array.from(p.name||'?').slice(0,3).join(''))}</span></button>`).join('');
+ html(roomHeader()+`<div class="stage center"><div class="card"><div class="timer time-up">TIME UP!</div></div><div class="card"><h1>投票</h1><div class="vote-strip" style="margin-top:25px"><div class="talk-people">${tags}</div></div><p class="note">${done} / ${ps.length} 人が投票済み</p></div>${footerError()}</div>`);
+ document.querySelectorAll('[data-final-vote]').forEach(b=>b.onclick=()=>{selected=b.dataset.finalVote;document.querySelectorAll('[data-final-vote]').forEach(el=>el.classList.toggle('my-choice',el.dataset.finalVote===selected));action(sendFinalVote)});
+ if(host()&&done===ps.length&&!window._wwFinalTallying){window._wwFinalTallying=true;queueMicrotask(()=>tally().catch(error).finally(()=>{window._wwFinalTallying=false}))}
+}
+async function sendFinalVote(){const g=room.round,choice=selected;if(!choice||choice===userId||!g.members[choice]||room.stage!=='vote')return;
+ const encrypted=await encrypt(g.hostPub,{round:g.id,number:g.voteNo,voter:userId,target:choice});
+ const res=await tx(x=>{if(x?.stage!=='vote'||x.round?.id!==g.id||!x.round.members[userId]||!x.round.members[choice])return;x.round.finalVotes=x.round.finalVotes||{};x.round.finalVotes[userId]=encrypted;return x});
+ if(!res.committed)throw Error('投票できませんでした。');localStorage.setItem('ww-final-'+g.id+'-'+g.voteNo+'-'+userId,choice);
+ if(demo){
+  // お試しは画面Aに戻さなくても、最後の投票直後に集計する。
+  const voters=participants(room);
+  if(voters.every(p=>room.round?.finalVotes?.[p.id])){
+   const viewer=userId;
+   try{userId=room.host;await tally()}finally{userId=viewer}
+  }
+  render();
+ }
+}
+async function sendVote(){const g=room.round,choice=selected;if(!choice||choice===userId||!g.members[choice]||g.eligible&&!g.eligible[choice])return;const encrypted=await encrypt(g.hostPub,{round:g.id,number:g.voteNo,voter:userId,target:choice});
+ const res=await tx(x=>{const z=x?.round;if(!['talk','vote'].includes(x?.stage)||z.id!==g.id||z.voteNo!==g.voteNo||!z.members[userId]||!z.members[choice]||z.eligible&&!z.eligible[choice])return;z.votes=z.votes||{};z.votes[userId]=encrypted;return x});if(!res.committed)throw Error('投票が確定できませんでした。画面を確認してください。');localStorage.setItem('ww-choice-'+g.id+'-'+userId,choice)}
+async function tally(){const r=room,g=r.round,ps=participants(r);if(!host()||!['talk','vote'].includes(r.stage))return;
+ const counts=Object.fromEntries(ps.map(p=>[p.id,0]));const tallyVotes=r.stage==='vote'?g.finalVotes:g.votes;if(r.stage==='vote'&&!ps.every(p=>tallyVotes?.[p.id]))return;
+ const decoded=await Promise.all(ps.filter(p=>tallyVotes?.[p.id]).map(async p=>({p,v:await decrypt(tallyVotes[p.id])})));for(const {p,v} of decoded){if(v.round!==g.id||v.number!==g.voteNo||v.voter!==p.id||v.target===p.id||!(v.target in counts)||g.eligible&&!g.eligible[v.target])throw Error('無効な投票が検出されました。');counts[v.target]++}
+ const max=Math.max(...Object.values(counts)),top=Object.keys(counts).filter(id=>counts[id]===max);if(r.stage==='talk'&&max<ps.length-1)throw Error('投票条件が変わりました。');
+ if(top.length>1){if(g.voteNo>=2){await finish(g,counts,top,true,r.stage,decoded);return}const res=await tx(x=>{const z=x?.round;if(x?.host!==userId||x.stage!=='vote'||z.id!==g.id||z.voteNo!==g.voteNo)return;z.voteNo++;z.deadline=now()+60000;z.minutes=1;delete z.eligible;delete z.votes;delete z.finalVotes;delete z.top;delete z.counts;delete z.tieAt;x.stage='talk';return x});if(!res.committed)throw Error('投票が更新されました。');if(demo)render();return}
+ await finish(g,counts,top,false,r.stage,decoded);
+}
+async function finish(g,counts,top,draw,stage,decoded){const ans=await decryptLarge(g.reveal);const res=await tx(x=>{if(x?.host!==userId||x.stage!==stage||x.round.id!==g.id||x.round.voteNo!==g.voteNo)return;
+ x.round.counts=counts;x.round.top=top;x.round.ballots=decoded.map(({p,v})=>({voter:p.id,target:v.target}));x.round.answer={major:ans.major,minor:ans.minor,wolfIds:ans.wolfIds,draw,majorWin:!draw&&ans.wolfIds.includes(top[0])};
+ delete x.round.cards;delete x.round.reveal;delete x.round.votes;delete x.round.finalVotes;
+ x.used=x.used||{};if(ans.reset)catPool(ans.cat).forEach(p=>delete x.used[p.id]);x.used[ans.pair]=true;x.stage=x.round.answer.majorWin?'reverse':'result';return x});if(!res.committed)throw Error('ゲームの状態が変わりました。')}
+
+function celebrateWinner(roundId){
+ const key=roundId+':'+userId+':'+(room?.round?.answer?.majorWin?'major':'wolf');
+ if(window._wwCelebrated===key && document.querySelector('.ww-confetti'))return;
+ window._wwCelebrated=key;
+ document.querySelectorAll('.ww-confetti').forEach(e=>e.remove());
+ const layer=document.createElement('div');layer.className='ww-confetti';layer.setAttribute('aria-hidden','true');
+ const colors=['#ffcd47','#ff80b0','#86d9f0','#b99cff','#81d5a6','#fff0a1'];
+ for(let i=0;i<90;i++){
+  const piece=document.createElement('i');const rand=n=>Math.random()*n;
+  piece.style.setProperty('--x',rand(100)+'%');piece.style.setProperty('--w',(6+rand(7))+'px');piece.style.setProperty('--h',(9+rand(9))+'px');piece.style.setProperty('--c',colors[i%colors.length]);
+  piece.style.setProperty('--d',(2.2+rand(2))+'s');piece.style.setProperty('--delay',(rand(1.3))+'s');piece.style.setProperty('--drift',(rand(220)-110)+'px');piece.style.setProperty('--spin',(400+rand(1000))+'deg');layer.appendChild(piece);
+ }
+ document.body.appendChild(layer);
+
+ setTimeout(()=>layer.remove(),6000);
+}
+function renderSpectatorLobby(){
+ const r=room,ps=roster(r);
+ // A late joiner is in the room roster but not in the active round.
+ // Keep the normal lobby layout visible until the round has finished.
+ html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2>${!demo?`<strong style="font-size:1.5rem;letter-spacing:.15em">${esc(r.label)}</strong>`:''}</div>${lobbyCircles(ps,false)}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls nonhost"><button class="time-toggle time-square" disabled>−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button class="time-toggle time-square" disabled>＋</button></div></div><div class="actions"><button class="primary gold" disabled>始める</button></div>${footerError()}</div>`);
+}
+function renderReturnedLobby(){
+ const r=room,ps=roster(r),returned=r.round?.returned||{};
+ html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2>${!demo?`<strong style="font-size:1.5rem;letter-spacing:.15em">${esc(r.label)}</strong>`:''}</div>${lobbyCircles(ps,false,returned)}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls nonhost"><button class="time-toggle time-square" disabled>−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button class="time-toggle time-square" disabled>＋</button></div></div><div class="actions"><button class="primary gold" disabled>始める</button></div></div>`);
+}
+function ballotListMarkup(g, showTopics=true){
+ const wolves=new Set(g.answer?.wolfIds||[]),ps=participants(room),names=Object.fromEntries(ps.map(p=>[p.id,p.name]));
+ const notice=`<div class="wolf-unvoted">${esc(ps.filter(p=>wolves.has(p.id)).map(p=>p.name).join('・'))}が🐺でした</div>`;
+ const rows=(g.ballots||[]).map(b=>`<div class="ballot-row"><span class="ballot-voter">${esc(names[b.voter]||'？')} ${showTopics?`<span class="ballot-topic">（${esc(wolves.has(b.voter)?g.answer?.minor||'':g.answer?.major||'')}）</span>`:''}</span><span class="ballot-arrow" aria-hidden="true">→</span><span class="ballot-target">${esc(names[b.target]||'？')}</span></div>`).join('');
+ return `<div class="card ballot-card">${notice}${rows||'<p class="center">投票結果がありません</p>'}</div>`;
+}
+function renderReverse(){
+ const g=room.round, wolves=new Set(g.answer?.wolfIds||[]), isWolf=wolves.has(userId);
+ const decision=g.reverseDecision, votes=g.reverseJudgments||{}, mine=votes[userId];
+ const judgingLocked=decision===true && Date.now() < (g.reverseDecisionAt||0)+1000;
+ let content='';
+ if(isWolf){
+  if(decision===undefined){
+   content=`<div class="reverse-choices"><button class="primary gold" id="reverseKnow" data-action>わかりました</button><button class="secondary" id="reverseDontKnow" data-action>わかりません</button></div>`;
+  }else if(decision===true){content='<h2 class="reverse-question">答えは何ですか？ <span style="font-size:.48em;font-weight:500;white-space:nowrap">（请口头说出答案）</span></h2>'}
+ }else if(decision===undefined){
+  content='';
+ }else if(decision===true){
+  content=`<h2 class="reverse-question">正解ですか？</h2><div class="reverse-choices"><button class="primary gold" id="reverseYes" data-action ${mine!==undefined||judgingLocked?'disabled':''}>はい</button><button class="secondary" id="reverseNo" data-action ${mine!==undefined||judgingLocked?'disabled':''}>いいえ</button></div>${mine!==undefined?'<p class="reverse-answered">回答済み</p>':''}`;
+ }
+ html(roomHeader()+`<div class="stage center simple-result"><div class="card reverse-card"><div class="reverse-emoji">🐺</div><h1>逆転チャンス！</h1><p class="reverse-cn-note" lang="zh-CN">如果🐺在这里答对，就能逆转获胜！${!isWolf&&decision===undefined?'<span class="reverse-wait-cn">正在等待🐺回答...</span>':''}</p>${content}</div>${ballotListMarkup(g,false)}${footerError()}</div>`);
+ bind('reverseKnow',()=>action(()=>decideReverse(g.id,true)));
+ bind('reverseDontKnow',()=>action(()=>decideReverse(g.id,false)));
+ if(judgingLocked){const wait=Math.max(1,(g.reverseDecisionAt||0)+1000-Date.now());setTimeout(()=>{if(room?.stage==='reverse'&&room.round?.id===g.id&&room.round?.reverseDecision===true)render()},wait+25)}
+ bind('reverseYes',()=>action(()=>judgeReverse(g.id,true)));
+ bind('reverseNo',()=>action(()=>judgeReverse(g.id,false)));
+}
+async function decideReverse(roundId,knows){
+ const res=await tx(x=>{
+  if(x?.stage!=='reverse'||x.round?.id!==roundId||x.round.reverseDecision!==undefined||!x.round.answer?.wolfIds?.includes(userId))return;
+  x.round.reverseDecision=knows;
+  if(knows)x.round.reverseDecisionAt=Date.now();
+  if(!knows){x.round.answer.majorWin=true;x.round.reverseDone=true;x.stage='result'}
+  return x;
+ });
+ if(!res.committed)throw Error('回答できませんでした。');if(demo)render();
+}
+async function judgeReverse(roundId,correct){
+ const res=await tx(x=>{
+  if(x?.stage!=='reverse'||x.round?.id!==roundId||x.round.reverseDone||x.round.reverseDecision!==true||Date.now()<(x.round.reverseDecisionAt||0)+1000||!x.round.members?.[userId]||x.round.answer?.wolfIds?.includes(userId))return;
+  const votes=x.round.reverseJudgments||(x.round.reverseJudgments={});
+  if(Object.prototype.hasOwnProperty.call(votes,userId))return;
+  votes[userId]=correct;
+  const ids=Object.keys(x.round.members).filter(id=>!x.round.answer.wolfIds.includes(id));
+  // The first majority player's Yes/No decides the oral answer immediately.
+  x.round.answer.majorWin=!correct;
+  x.round.reverseDone=true;
+  x.stage='result';
+  return x;
+ });
+ if(!res.committed)throw Error('回答できませんでした。');if(demo)render();
+}
+function renderResult(){const g=room.round,a=g.answer,ps=participants(room);if(!a){html(roomHeader()+'<div class="waiting">結果を待っています。</div>');return}
+ const wolves=new Set(a.wolfIds),names=Object.fromEntries(ps.map(p=>[p.id,p.name]));
+ const wolfWin=!a.majorWin;
+ html(roomHeader()+`<div class="stage simple-result"><div class="win-popup ${wolfWin?'wolf-win':''}"><div class="win-title">${wolfWin?'🐺の勝ち':'多数派の勝ち'}</div></div>${ballotListMarkup(g)}<button class="primary gold" data-action id="again">もう一回</button>${footerError()}</div>`);
+ // Every result path (normal vote, 'わかりません', oral 'はい' or 'いいえ')
+ // uses the finalized winner to celebrate only that side's players.
+ const currentPlayerWon = wolfWin ? wolves.has(userId) : !wolves.has(userId);
+ if(currentPlayerWon)celebrateWinner(g.id);
+ bind('again',()=>action(()=>tx(x=>{if(x?.stage!=='result'||!x.round||!x.players?.[userId])return; x.round.returned=x.round.returned||{};x.round.returned[userId]=true;const ids=Object.keys(x.round.members||{});if(ids.every(id=>x.round.returned[id])){x.returnedReady=Object.fromEntries(Object.keys(x.players||{}).map(id=>[id,true]));x.stage='lobby';delete x.round;}return x}))) }
+
+setCN();renderLogin();bootPromise=boot();
+</script></body></html>
