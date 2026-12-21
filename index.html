@@ -161,7 +161,7 @@ body.home-screen main{max-width:520px;padding-top:24px}
 .offline-small-popup{width:min(340px,calc(100vw - 32px))}.offline-small-popup .modal-inner{padding:22px 18px}.offline-small-popup h2{font-size:19px;margin:0 0 18px}
 .offline-result .offline-result-detail{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;text-align:center}.offline-result .offline-major-label{font-weight:800;margin-top:20px;font-size:16px;color:#293143}.offline-result .revealed{margin-top:8px}.offline-result .word-cn{font-size:15px;margin-top:7px;color:#687080}
 
-.ww-room-code-corner{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 12px);right:14px;z-index:60;font-size:12px;font-weight:600;letter-spacing:.1em;line-height:1;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.88);color:#5c5661;box-shadow:0 1px 5px rgba(0,0,0,.08);pointer-events:none}
+#app .ww-room-code-corner{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 18px);right:66px;width:auto;max-width:max-content;white-space:nowrap;z-index:60;font-size:16px;font-weight:600;letter-spacing:.1em;line-height:1;padding:5px 7px;border-radius:9px;background:rgba(255,255,255,.88);color:#5c5661;box-shadow:0 1px 5px rgba(0,0,0,.08);pointer-events:none}
 </style>
 <style>
 main{max-width:790px}.login{max-width:420px;margin:42px auto}.field{margin-top:17px}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}.field input{height:51px;background:#fff}.brand small{color:#efbc63;font-size:10px;letter-spacing:.13em;margin-left:5px}.connection{display:flex;align-items:center;gap:6px;color:#ddd;font-size:12px}.dot{width:8px;height:8px;background:#999;border-radius:50%;display:inline-block;flex:none}.dot.live{background:#68ce9e}.dot.off{background:#e8aa56}.roomline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.roomline h1{font-size:30px;overflow-wrap:anywhere}.roomline .roommeta{font-size:13px;color:var(--muted);margin-top:5px}.memberlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.member{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfaf7}.avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.15;overflow:hidden;overflow-wrap:anywhere;padding:3px;background:#e8e9ee;border-radius:50%;color:#343e54}.membername{min-width:0;flex:1}.membername strong{display:block;overflow-wrap:anywhere;font-size:14px}.membername small{font-size:11px;color:var(--muted);display:block}.tag{font-size:11px;font-weight:650;color:#747a82;background:#eeede8;padding:5px 7px;border-radius:7px;white-space:nowrap}.tag.ok{color:#22664e;background:#e1f2e9}.tag.host{color:#825817;background:#f9e9cb}.tag.off{color:#a56a2a;background:#f7ecdb}.kick{font-size:13px;border:0;background:none;color:#a96b6b;padding:3px}.settings.online{grid-template-columns:1fr 1fr}.banner{padding:10px 13px;background:#fff3dc;border:1px solid #e8cf9d;border-radius:10px;color:#815a24;font-size:13px;margin-bottom:12px}.error{color:#b4414a;white-space:pre-line;text-align:center;font-size:13px;margin-top:12px}.roomtools{display:flex;gap:8px;flex-wrap:wrap}.roomtools button{font-size:12px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:white}.members-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.members-head h2{margin:0}.roomlabel{font-size:12px;color:var(--muted)}.busy{opacity:.6;pointer-events:none}.secret .word{overflow-wrap:anywhere}.statusline{font-size:14px;margin:12px 0;color:var(--muted)}.waiting{padding:16px;border-radius:12px;background:#f6f5f1;text-align:center;font-size:14px;color:#5d606b}.phase{font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.votedmark{margin:12px 0;color:var(--green);font-weight:700}.center .cn{margin-top:8px}.stepper button{font-size:22px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.section-title h2{margin:0}.offline{display:none}.roomline .tag{display:inline-block}.word-label{color:#c4c8d0;font-size:14px}.note a{color:inherit}.warningtext{font-size:12px;color:#8f6030;line-height:1.6}.roomtools button:disabled{opacity:.45}.error:empty{display:none}
@@ -251,7 +251,36 @@ body:not(.home-screen) #app{min-height:100dvh;display:flex;flex-direction:column
 body:not(.home-screen) #app > *{width:100%;flex-shrink:0}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,textarea,select{font-size:16px}
+.vote-heading{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+h1.vote-heading{flex-wrap:nowrap}
+.vote-hint{flex:0 1 19em;min-width:0;font:normal 13px/1.5 system-ui;letter-spacing:normal;text-align:left}
+#rulesButton{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:14px;z-index:61;width:42px;height:42px;padding:0;border:2px solid #ffdfa0;border-radius:50%;background:#ffcf72;color:#322740;font:bold 24px system-ui;box-shadow:0 3px 10px #0003}
+@media(max-width:920px){#app{padding-top:calc(env(safe-area-inset-top,0px) + 60px)}}
+#rulesDialog{padding:22px;max-height:88dvh;overflow:auto;text-align:left;font-size:16px;line-height:1.6}
+#rulesDialog h2{text-align:center;margin:0 32px 14px;font-size:22px}
+#rulesDialog ol{margin:0;padding-left:1.4em}
+#rulesDialog li+li{margin-top:12px}
+#rulesDialog li::marker{color:#88561a;font-weight:bold}
+.rules-example{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:8px;padding:10px 14px;border-radius:12px;background:#f5ecdf}
+.rules-example strong{color:#a12d40}
 </style></head><body>
+<button id="rulesButton" type="button" aria-label="游戏规则" aria-haspopup="dialog" aria-controls="rulesDialog" lang="zh-CN">?</button>
+<dialog id="rulesDialog" class="example-dialog" lang="zh-CN" aria-labelledby="rulesTitle">
+ <form method="dialog"><button class="example-close" aria-label="关闭" autofocus>×</button></form>
+ <h2 id="rulesTitle">游戏规则</h2>
+ <ol>
+  <li>每人会拿到一张词卡。请保密，不能给任何人看。</li>
+  <li>只有一个人的词和其他人的相似，但不一样。这个人就是狼 🐺。
+   <div class="rules-example">
+    <span>A：番茄</span><span>B：番茄</span>
+    <span>C：<strong>苹果</strong></span><span>D：番茄</span>
+   </div>
+   在这个例子中，C 就是狼。
+  </li>
+  <li>大家要通过讨论，找出谁是狼 🐺。</li>
+  <li>🐺 只要满足以下任一条件就能获胜：不被大家识破，或在被识破后猜对其他人的词。</li>
+ </ol>
+</dialog>
 
 <main id="app"></main><div id="firebase-pending" hidden>-/-</div>
 <script>
@@ -688,6 +717,7 @@ const firebaseConfig = {
   measurementId: "G-FV2NMNQW4C"
 };
 const $=id=>document.getElementById(id), app=$('app');
+$('rulesButton').onclick=()=>$('rulesDialog').showModal();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(store,key,def)=>{try{return JSON.parse(store.getItem(key))??def}catch{return def}};
 const write=(store,key,val)=>{try{store.setItem(key,JSON.stringify(val))}catch{}};
@@ -734,6 +764,7 @@ function clearError(){err='';if($('error'))$('error').textContent=''}
 const offlineUiReadings={'本当':'ほんとう','覚':'おぼ','話':'はな','終':'お','選':'えら','多数派':'たすうは','勝':'か','逆転':'ぎゃくてん','正解':'せいかい','答':'こた','名前':'なまえ','始':'はじ','一回':'いっかい','質問':'しつもん','例':'れい'};
 function offlineRuby(str){return str.replace(/本当|多数派|逆転|正解|質問|名前|一回|覚|話|終|選|勝|答|始|例/g,k=>`<ruby>${k}<rt>${offlineUiReadings[k]}</rt></ruby>`)}
 let offlineGame=null,offlineTick=null;
+const voteHint='<small class="vote-hint" lang="zh-CN">（如果🐺得票最多，就有一次机会猜出其他人的词。）</small>';
 function renderOffline(){
  clearInterval(offlineTick);offlineTick=null;
  if(!offlineGame)return renderLogin();
@@ -752,9 +783,9 @@ function renderOffline(){
  }else if(g.stage==='talk'){
   inner=`<h2>${offlineRuby('話しましょう！')}</h2><div class="offline-timer" id="offlineClock"></div></div>${exampleButtons()}${exampleDialog()}<button class="early-end-btn" id="offVoteStart"><span>${offlineRuby('もう おわる')}</span><small>如果狼早早放弃了，就点击这里提前结束吧！</small></button><dialog id="offlineEarlyConfirm" class="modal"><div class="modal-inner center"><h2>${offlineRuby('もう終わりますか？')}</h2><div class="actions"><button class="primary gold" id="offlineEarlyYes">はい</button><button class="secondary" id="offlineEarlyNo">いいえ</button></div></div></dialog>`;
  }else if(g.stage==='timeup'){
-  inner=`<div class="timer time-up">TIME UP!</div><p>大家一起指向你认为是狼的人。</p></div><div class="offline-card offline-vote-card"><h2>谁被选为狼了？</h2><div class="offline-list">${g.names.map((name,i)=>`<button class="secondary" data-offvote="${i}">${esc(name)}</button>`).join('')}</div><dialog id="offVoteConfirm" class="modal offline-small-popup"><div class="modal-inner center"><h2 id="offVoteConfirmName"></h2><div class="actions"><button id="offVoteYes" class="primary gold">はい</button><button id="offVoteNo" class="secondary">いいえ</button></div></div></dialog>`;
+  inner=`<div class="timer time-up">TIME UP!</div><p>大家一起指向你认为是狼的人。</p></div><div class="offline-card offline-vote-card"><h2 class="vote-heading">谁被选为狼了？${voteHint}</h2><div class="offline-list">${g.names.map((name,i)=>`<button class="secondary" data-offvote="${i}">${esc(name)}</button>`).join('')}</div><dialog id="offVoteConfirm" class="modal offline-small-popup"><div class="modal-inner center"><h2 id="offVoteConfirmName"></h2><div class="actions"><button id="offVoteYes" class="primary gold">はい</button><button id="offVoteNo" class="secondary">いいえ</button></div></div></dialog>`;
  }else if(g.stage==='vote'){
-  inner=`<h2>谁被选为狼了？</h2><div class="offline-list">${Array.from({length:g.count},(_,i)=>`<button class="secondary" data-offvote="${i}" >${esc(g.names[i])}</button>`).join('')}</div><dialog id="offVoteConfirm" class="modal offline-small-popup"><div class="modal-inner center"><h2 id="offVoteConfirmName"></h2><div class="actions"><button id="offVoteYes" class="primary gold">はい</button><button id="offVoteNo" class="secondary">いいえ</button></div></div></dialog>`;
+  inner=`<h2 class="vote-heading">谁被选为狼了？${voteHint}</h2><div class="offline-list">${Array.from({length:g.count},(_,i)=>`<button class="secondary" data-offvote="${i}" >${esc(g.names[i])}</button>`).join('')}</div><dialog id="offVoteConfirm" class="modal offline-small-popup"><div class="modal-inner center"><h2 id="offVoteConfirmName"></h2><div class="actions"><button id="offVoteYes" class="primary gold">はい</button><button id="offVoteNo" class="secondary">いいえ</button></div></div></dialog>`;
  }else if(g.stage==='reverse'){
   inner=`<div class="stage center simple-result"><div class="card reverse-card"><div class="reverse-emoji">🐺</div><h1>${offlineRuby('逆転チャンス！')}</h1><p class="reverse-cn-note" lang="zh-CN">如果🐺在这里答对，就能逆转获胜！</p><div class="reverse-choices"><button id="offReverseKnow" class="primary gold">わかりました</button><button id="offReverseDontKnow" class="secondary">わかりません</button></div></div></div>`;
  }else if(g.stage==='reverseJudge'){
@@ -956,7 +987,7 @@ async function leaveRoom(){if(!roomRef||busy)return;if(!confirm('ルームから
  return r});disconnectLocal('')}catch(e){busy=false;error(e);if(connected)registerPresence().catch(error)}}
 function syncMarker(){const marker=room?.round?.id||'';if(marker!==lastMarker){stopWordHide();lastMarker=marker;selected=null;openWord=false;word='';wordToken='';selectedPairId=null}
  const voteMarker=marker+':'+(room?.round?.voteNo||0);if(window._stageMarker!==room?.stage){window._stageMarker=room?.stage;stopWordHide();openWord=false}if(window._voteMarker!==voteMarker){window._voteMarker=voteMarker;selected=null}}
-function roomHeader(){return demo?demoTabs():(room&&room.stage!=='lobby'?`<div class="ww-room-code-corner" aria-label="部屋番号">${esc(room.label||'')}</div>`:'');}
+function roomHeader(){return demo?demoTabs():(room?.label?`<div class="ww-room-code-corner" aria-label="部屋番号">${esc(room.label)}</div>`:'');}
 function common(){document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>switchDemo(b.dataset.demo));bind('copyRoom',async()=>{try{await navigator.clipboard.writeText(room.label);$('copyRoom').textContent='コピーしました'}catch{prompt('ルーム名をコピー',room.label)}});bind('takeHost',()=>{if(!confirm('ホストを引き継ぎ、待機室に戻りますか？'))return;action(()=>tx(r=>{if(!r?.players?.[userId]||r.presence?.[r.host]?.online)return;r.host=userId;r.stage='lobby';delete r.round;return r}))})}
 function members(list,{ready={},voted={},remove=false}={}){return `<div class="memberlist">${list.map(p=>`<div class="member"><div class="avatar" title="${esc(p.name)}">${esc(Array.from(p.name||'?').slice(0,3).join(''))}</div><div class="membername"><strong>${esc(p.name)}</strong></div>${ready[p.id]||voted[p.id]?'<span class="tag ok">✓</span>':!p.online?'<span class="tag off">離席</span>':''}${remove&&p.id!==userId?`<button class="kick" data-kick="${esc(p.id)}" aria-label="退出させる">×</button>`:''}</div>`).join('')}</div>`}
 
@@ -972,7 +1003,7 @@ function conversationMinutes(r){const n=activePlayers(r).length;const offset=Num
 function changeMinutes(delta){action(()=>tx(r=>{if((r?.host!==userId&&!(r?.returnedReady&&roster(r).every(p=>r.returnedReady[p.id])))||r.stage!=='lobby')return;const n=activePlayers(r).length;const current=conversationMinutes(r);const next=clamp(current+delta,Math.min(n,6),6);if(next===current)return;r.settings=r.settings||{};r.settings.timeOffset=next-n;delete r.settings.extraMinute;return r}),false)}
 function lobbyCircles(list,remove=false,returned=null){return `<div class="lobby-circles">${list.map(p=>`<div class="lobby-person ${p.online?'':'is-offline'} ${returned&&!returned[p.id]?'not-returned':''}"><div class="avatar" title="${esc(p.name)}" aria-label="${esc(p.name)}">${esc(Array.from(p.name||'?').slice(0,3).join(''))}</div>${remove&&p.id!==userId?`<button class="kick" data-kick="${esc(p.id)}" aria-label="退出させる">×</button>`:''}</div>`).join('')}</div>`}
 function renderLobby(){const r=room,all=roster(r),n=activePlayers(r).length;const canStart=n>=3&&!busy;const allReturned=!r.returnedReady||all.every(p=>r.returnedReady[p.id]);const canControl=host()||(!!r.returnedReady&&allReturned);
- html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2>${!demo?`<strong style="font-size:1.5rem;letter-spacing:.15em">${esc(r.label)}</strong>`:""}</div>${lobbyCircles(all,host()&&!demo,r.returnedReady||null)}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls ${canControl?'':'nonhost'}"><button id="timeMinus" class="time-toggle time-square" ${canControl&&conversationMinutes(r)>Math.min(n,6)?'':'disabled'} aria-label="1分減らす">−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button id="timePlus" class="time-toggle time-square" ${canControl&&conversationMinutes(r)<6?'':'disabled'} aria-label="1分増やす">＋</button></div></div><div class="actions"><button class="primary gold" data-action id="startOnline" ${canControl&&canStart&&allReturned?'':'disabled'}>${busyVisual&&canControl?'処理中…':'始める'}</button></div>${footerError()}</div><dialog id="startConfirm" class="modal"><div class="modal-inner center"><h2 id="startQuestion"></h2><div class="actions"><button class="primary gold" id="startYes">はい</button><button class="secondary" id="startNo">いいえ</button></div></div></dialog>`);
+ html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2></div>${lobbyCircles(all,host()&&!demo,r.returnedReady||null)}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls ${canControl?'':'nonhost'}"><button id="timeMinus" class="time-toggle time-square" ${canControl&&conversationMinutes(r)>Math.min(n,6)?'':'disabled'} aria-label="1分減らす">−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button id="timePlus" class="time-toggle time-square" ${canControl&&conversationMinutes(r)<6?'':'disabled'} aria-label="1分増やす">＋</button></div></div><div class="actions"><button class="primary gold" data-action id="startOnline" ${canControl&&canStart&&allReturned?'':'disabled'}>${busyVisual&&canControl?'処理中…':'始める'}</button></div>${footerError()}</div><dialog id="startConfirm" class="modal"><div class="modal-inner center"><h2 id="startQuestion"></h2><div class="actions"><button class="primary gold" id="startYes">はい</button><button class="secondary" id="startNo">いいえ</button></div></div></dialog>`);
  document.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{if(confirm('このプレイヤーを退出させますか？'))action(()=>tx(x=>{if(x?.host!==userId||x.stage!=='lobby')return;delete x.players[b.dataset.kick];if(x.presence)delete x.presence[b.dataset.kick];return x}))});
  bind('timeMinus',()=>changeMinutes(-1));bind('timePlus',()=>changeMinutes(1));bind('startOnline',()=>{if(!(host()||room.returnedReady&&roster(room).every(p=>room.returnedReady[p.id]))||activePlayers(room).length<3)return;$('startQuestion').textContent=activePlayers(room).length+'人で始めますか？';$('startConfirm').showModal()});bind('startNo',()=>$('startConfirm').close());bind('startYes',()=>{$('startConfirm').close();action(startRound)});}
 function step(k,label,val,unit,min,max){return `<div class="setting"><label>${label}</label><div class="stepper"><button data-step="${k}:-1" ${host()&&!busy&&val>min?'':'disabled'}>−</button><output>${val}<small>${unit}</small></output><button data-step="${k}:1" ${host()&&!busy&&val<max?'':'disabled'}>+</button></div></div>`}
@@ -1003,7 +1034,7 @@ bind('earlyEnd',()=>{if(originalHost())$('earlyEndConfirm').showModal()});bind('
 function tick(){const e=$('clock');if(!e)return;const remain=Math.max(0,g.deadline-now()),sec=Math.ceil(remain/1000);e.textContent=sec===0?'TIME UP!':String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');e.classList.toggle('time-up',sec===0);const heading=$('talkHeading');if(heading)heading.style.display=sec===0?'none':'';e.classList.toggle('urgent',sec<=30);$('timefill').style.width=clamp(remain/(g.minutes*60000)*100,0,100)+'%';$('timerstatus').textContent='';if(sec===0&&host()&&!window._wwTimeUpChanging){window._wwTimeUpChanging=true;tx(x=>{if(x?.stage!=='talk'||x.round?.id!==token||x.host!==userId||x.round.deadline>now())return;x.stage='vote';x.round.finalVotes={};return x}).then(res=>{if(demo&&res.committed)render()}).catch(error).finally(()=>{window._wwTimeUpChanging=false})}}tick();ticker=setInterval(tick,1000)}
 function renderVote(){const g=room.round,ps=participants(room),voted=g.finalVotes||{},done=ps.filter(p=>voted[p.id]).length,choice=localStorage.getItem('ww-final-'+g.id+'-'+g.voteNo+'-'+userId)||'',options=ps.filter(p=>p.id!==userId);
  const tags=options.map(p=>`<button class="talk-person ${choice===p.id?'my-choice':''}" data-final-vote="${esc(p.id)}" title="${esc(p.name)}"><span>${esc(Array.from(p.name||'?').slice(0,3).join(''))}</span></button>`).join('');
- html(roomHeader()+`<div class="stage center"><div class="card"><div class="timer time-up">TIME UP!</div></div><div class="card"><h1>投票</h1><div class="vote-strip" style="margin-top:25px"><div class="talk-people">${tags}</div></div><p class="note">${done} / ${ps.length} 人が投票済み</p></div>${footerError()}</div>`);
+ html(roomHeader()+`<div class="stage center"><div class="card"><div class="timer time-up">TIME UP!</div></div><div class="card"><h1 class="vote-heading">投票${voteHint}</h1><div class="vote-strip" style="margin-top:25px"><div class="talk-people">${tags}</div></div><p class="note">${done} / ${ps.length} 人が投票済み</p></div>${footerError()}</div>`);
  document.querySelectorAll('[data-final-vote]').forEach(b=>b.onclick=()=>{selected=b.dataset.finalVote;document.querySelectorAll('[data-final-vote]').forEach(el=>el.classList.toggle('my-choice',el.dataset.finalVote===selected));action(sendFinalVote)});
  if(host()&&done===ps.length&&!window._wwFinalTallying){window._wwFinalTallying=true;queueMicrotask(()=>tally().catch(error).finally(()=>{window._wwFinalTallying=false}))}
 }
@@ -1055,11 +1086,11 @@ function renderSpectatorLobby(){
  const r=room,ps=roster(r);
  // A late joiner is in the room roster but not in the active round.
  // Keep the normal lobby layout visible until the round has finished.
- html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2>${!demo?`<strong style="font-size:1.5rem;letter-spacing:.15em">${esc(r.label)}</strong>`:''}</div>${lobbyCircles(ps,false)}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls nonhost"><button class="time-toggle time-square" disabled>−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button class="time-toggle time-square" disabled>＋</button></div></div><div class="actions"><button class="primary gold" disabled>始める</button></div>${footerError()}</div>`);
+ html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2></div>${lobbyCircles(ps,false)}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls nonhost"><button class="time-toggle time-square" disabled>−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button class="time-toggle time-square" disabled>＋</button></div></div><div class="actions"><button class="primary gold" disabled>始める</button></div>${footerError()}</div>`);
 }
 function renderReturnedLobby(){
  const r=room,ps=roster(r),returned=r.round?.returned||{};
- html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2>${!demo?`<strong style="font-size:1.5rem;letter-spacing:.15em">${esc(r.label)}</strong>`:''}</div>${lobbyCircles(ps,false,returned)}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls nonhost"><button class="time-toggle time-square" disabled>−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button class="time-toggle time-square" disabled>＋</button></div></div><div class="actions"><button class="primary gold" disabled>始める</button></div></div>`);
+ html(roomHeader()+`<div class="card"><div class="members-head"><h2>参加者</h2></div>${lobbyCircles(ps,false,returned)}</div><div class="card"><div class="time-setting"><h2>会話時間</h2><div class="time-controls nonhost"><button class="time-toggle time-square" disabled>−</button><strong class="time-total">${conversationMinutes(r)}分</strong><button class="time-toggle time-square" disabled>＋</button></div></div><div class="actions"><button class="primary gold" disabled>始める</button></div></div>`);
 }
 function ballotListMarkup(g, showTopics=true){
  const wolves=new Set(g.answer?.wolfIds||[]),ps=participants(room),names=Object.fromEntries(ps.map(p=>[p.id,p.name]));
