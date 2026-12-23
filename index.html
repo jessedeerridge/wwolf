@@ -803,7 +803,7 @@ function renderOffline(){
  bind('offAddName',()=>{if(g.names.length<12){g.names.push('');g.minutes=Math.max(Math.min(g.names.length,6),g.minutes);renderOffline();const inputs=document.querySelectorAll('[data-offname]');inputs[inputs.length-1]?.focus()}});
  bind('offRemoveName',()=>{if(g.names.length>4){g.names.pop();g.minutes=Math.max(Math.min(g.names.length,6),Math.min(6,g.minutes));renderOffline()}});
  bind('offTimeMinus',()=>{g.minutes=Math.max(Math.min(g.names.length,6),g.minutes-1);renderOffline()});bind('offTimePlus',()=>{g.minutes=Math.min(6,g.minutes+1);renderOffline()});
- bind('offStart',()=>{if(g.names.some(n=>!n.trim()))return;g.count=g.names.length;const pair=pairs[Math.floor(Math.random()*pairs.length)];const swap=Math.random()<.5;g.pairId=pair.id;g.major=pair.words[swap?1:0];g.minor=pair.words[swap?0:1];g.wolf=Math.floor(Math.random()*g.count);g.index=0;g.stage='pass';g.votes=[];renderOffline()});
+ bind('offStart',()=>{if(g.names.some(n=>!n.trim()))return;g.count=g.names.length;const pair=playablePairs[Math.floor(Math.random()*playablePairs.length)];const swap=Math.random()<.5;g.pairId=pair.id;g.major=pair.words[swap?1:0];g.minor=pair.words[swap?0:1];g.wolf=Math.floor(Math.random()*g.count);g.index=0;g.stage='pass';g.votes=[];renderOffline()});
  bind('offReveal',()=>{g.stage='reveal';renderOffline()});
  bind('offNotMe',()=>{});
  bind('offNext',()=>{$('offMemConfirm')?.showModal()});
@@ -894,7 +894,9 @@ const activePlayers=r=>roster(r).filter(p=>p.online);
 const participants=r=>Object.entries(r?.round?.members||{}).sort((a,b)=>a[1].order-b[1].order).map(([id,p])=>({id,...p,online:!!r.presence?.[id]?.online}));
 const current=()=>participants(room).find(p=>p.id===userId);
 const wolfMax=n=>Math.max(1,Math.floor((n-1)/2));
-const catPool=cat=>pairs.filter(p=>cat==='all'||(cat==='recommended'?recommended.has(p.id):p.cat===Number(cat)));
+const excludedPairIds=new Set([7, 14, 23, 27, 32, 35, 40, 44, 49, 51, 52, 56, 61, 63, 65, 67, 68, 71, 72, 73, 77, 79, 80, 81, 83, 84, 87, 89, 93, 104, 105, 109, 110, 113, 114, 115, 117, 118, 124, 129]);
+const playablePairs=pairs.filter(p=>!excludedPairIds.has(p.id));
+const catPool=cat=>playablePairs.filter(p=>cat==='all'||(cat==='recommended'?recommended.has(p.id):p.cat===Number(cat)));
 const settingsDefault={wolves:1,minutes:3,cat:'all'};
 function createRoom(name){return {label:name,host:userId,originalHost:userId,stage:'lobby',settings:{...settingsDefault},created:now(),players:{},roundNo:0}}
 function enterDemo(){
