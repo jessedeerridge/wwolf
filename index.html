@@ -263,7 +263,7 @@ h1.vote-heading{flex-wrap:nowrap}
 #rulesDialog li::marker{color:#88561a;font-weight:bold}
 .rules-example{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:8px;padding:10px 14px;border-radius:12px;background:#f5ecdf}
 .rules-example strong{color:#a12d40}
-.hold-topic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}.hold-hint{position:absolute;bottom:13px;left:0;right:0;text-align:center;font-size:12px;color:#bdc0ca;pointer-events:none}.hold-topic [hidden]{display:none!important}</style></head><body>
+.hold-topic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}.hold-hint{position:absolute;bottom:13px;left:0;right:0;text-align:center;font-size:16px;color:#bdc0ca;pointer-events:none}.hold-role-note{font-size:15px;line-height:1.6;color:#bdc0ca;margin:16px auto 0;max-width:320px}.hold-topic [hidden]{display:none!important}</style></head><body>
 <button id="rulesButton" type="button" aria-label="游戏规则" aria-haspopup="dialog" aria-controls="rulesDialog" lang="zh-CN">?</button>
 <dialog id="rulesDialog" class="example-dialog" lang="zh-CN" aria-labelledby="rulesTitle">
  <form method="dialog"><button class="example-close" aria-label="关闭" autofocus>×</button></form>
@@ -1032,8 +1032,8 @@ html(roomHeader()+`<div class="stage center">${g.voteNo>1?'<div class="tie-notic
 bindExamples();
 const card=$('holdTopic'), content=$('holdContent'), question=$('holdQuestion');
 let held=false, pointer=null;
-function hide(){held=false;pointer=null;content.hidden=true;content.innerHTML='';question.hidden=false;}
-async function show(){held=true;const viewer=userId;try{if(wordToken!==token){const value=await decryptLarge(g.cards[viewer]);if(value.id!==token||room?.round?.id!==token||userId!==viewer)return;word=value.word;selectedPairId=value.pairId??null;wordToken=token;}if(!held||!card.isConnected||room?.stage!=='talk')return;content.innerHTML=`<h1 class="word" style="margin:0">${withFurigana(word)}</h1><div class="word-cn" style="font-size:20px;margin-top:14px;color:#f3e1b9">${esc(translated(word))}</div>`;question.hidden=true;content.hidden=false;}catch(e){hide();error(e)}}
+function hide(){held=false;pointer=null;content.hidden=true;content.innerHTML='';question.hidden=false;card.querySelector('.hold-hint').hidden=false;}
+async function show(){held=true;const viewer=userId;try{if(wordToken!==token){const value=await decryptLarge(g.cards[viewer]);if(value.id!==token||room?.round?.id!==token||userId!==viewer)return;word=value.word;selectedPairId=value.pairId??null;wordToken=token;}if(!held||!card.isConnected||room?.stage!=='talk')return;content.innerHTML=`<h1 class="word" style="margin:0">${withFurigana(word)}</h1><div class="word-cn" style="font-size:20px;margin-top:14px;color:#f3e1b9">${esc(translated(word))}</div><div class="hold-role-note">你可能是多数派中的一员，也可能是唯一的狼。</div>`;question.hidden=true;content.hidden=false;card.querySelector('.hold-hint').hidden=true;}catch(e){hide();error(e)}}
 card.onpointerdown=e=>{if(e.button!==0||held)return;e.preventDefault();pointer=e.pointerId;card.setPointerCapture(pointer);show()};
 card.onpointerup=card.onpointercancel=card.onlostpointercapture=e=>{if(e.pointerId===pointer)hide()};
 card.oncontextmenu=e=>e.preventDefault();card.onblur=hide;card.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();show()}};card.onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hide()}};
